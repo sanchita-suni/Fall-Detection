@@ -1,0 +1,33 @@
+{
+  "description": "Z-score normalisation parameters computed on the TRAINING windows only.  Apply to raw IMU readings before inference.",
+  "features": [
+    "Accel_X",
+    "Accel_Y",
+    "Accel_Z",
+    "Gyro_X",
+    "Gyro_Y",
+    "Gyro_Z",
+    "Accel_Mag"
+  ],
+  "target_hz": 20,
+  "window_size": 50,
+  "overlap": 0.5,
+  "mean": {
+    "Accel_X": 0.44300466775894165,
+    "Accel_Y": 0.24581190943717957,
+    "Accel_Z": -0.08797291666269302,
+    "Gyro_X": -1.2596147060394287,
+    "Gyro_Y": 7.962286949157715,
+    "Gyro_Z": 3.0173134803771973,
+    "Accel_Mag": 0.9903447031974792
+  },
+  "std": {
+    "Accel_X": 0.571124255657196,
+    "Accel_Y": 0.2826659679412842,
+    "Accel_Z": 0.5655499696731567,
+    "Gyro_X": 15.483721733093262,
+    "Gyro_Y": 10.79767894744873,
+    "Gyro_Z": 6.207034587860107,
+    "Accel_Mag": 0.09761427342891693
+  }
+}
