@@ -1,0 +1,115 @@
+Fall Detection — Hyperparameter Experiment Report
+==============================================================
+
+Dataset: X_train (1217, 50, 7), X_val (305, 50, 7)
+Window size: 50, Features: 7
+Max epochs: 50, Early stopping patience: 10
+Threshold percentile: 99
+
+Rank  Name                        Params  Epochs  Train Loss    Val Loss   Threshold  Val FA  Time(s)
+---------------------------------------------------------------------------------------------------------
+1     wider_32-16-8                9,455      50    0.168151    0.162107    0.794843       1     12.6 <-- BEST
+2     wider_large_k               12,463      50    0.176122    0.167615    0.814163       3     25.2
+3     wider_slow_lr                9,455      50    0.203213    0.200493    0.936843       5     65.4
+4     batch_16                     2,939      50    0.235163    0.211902    1.032543       6     16.5
+5     baseline                     2,939      50    0.228235    0.223565    1.113565       4     11.8
+6     small_kernels_5-3-3          2,139      50    0.250632    0.241612    1.195045       5     11.2
+7     batch_64                     2,939      50    0.265643    0.268937    1.408791       4     30.7
+8     large_kernels_9-7-5          3,803      50    0.266091    0.278786    1.295301       7     12.0
+9     lr_5e-4                      2,939      50    0.303252    0.305988    1.508028       6     12.0
+10    minimal_8-4-2_k5-3-3           769      50    0.351778    0.334600    1.796144       4     50.2
+11    narrow_8-4-2                 1,025      50    0.370764    0.364388    1.919877       4     10.5
+12    lr_1e-4                      2,939      50    0.417841    0.405430    2.156673       2     11.5
+
+
+Detailed Configuration per Experiment:
+--------------------------------------------------------------
+
+  wider_32-16-8:
+    filters=(32, 16, 8)  kernels=(7, 5, 3)
+    lr=0.001  batch_size=32
+    params=9,455  epochs=50
+    train_loss=0.168151  val_loss=0.162107
+    threshold(p99)=0.794843
+
+  wider_large_k:
+    filters=(32, 16, 8)  kernels=(9, 7, 5)
+    lr=0.001  batch_size=32
+    params=12,463  epochs=50
+    train_loss=0.176122  val_loss=0.167615
+    threshold(p99)=0.814163
+
+  wider_slow_lr:
+    filters=(32, 16, 8)  kernels=(7, 5, 3)
+    lr=0.0005  batch_size=32
+    params=9,455  epochs=50
+    train_loss=0.203213  val_loss=0.200493
+    threshold(p99)=0.936843
+
+  batch_16:
+    filters=(16, 8, 4)  kernels=(7, 5, 3)
+    lr=0.001  batch_size=16
+    params=2,939  epochs=50
+    train_loss=0.235163  val_loss=0.211902
+    threshold(p99)=1.032543
+
+  baseline:
+    filters=(16, 8, 4)  kernels=(7, 5, 3)
+    lr=0.001  batch_size=32
+    params=2,939  epochs=50
+    train_loss=0.228235  val_loss=0.223565
+    threshold(p99)=1.113565
+
+  small_kernels_5-3-3:
+    filters=(16, 8, 4)  kernels=(5, 3, 3)
+    lr=0.001  batch_size=32
+    params=2,139  epochs=50
+    train_loss=0.250632  val_loss=0.241612
+    threshold(p99)=1.195045
+
+  batch_64:
+    filters=(16, 8, 4)  kernels=(7, 5, 3)
+    lr=0.001  batch_size=64
+    params=2,939  epochs=50
+    train_loss=0.265643  val_loss=0.268937
+    threshold(p99)=1.408791
+
+  large_kernels_9-7-5:
+    filters=(16, 8, 4)  kernels=(9, 7, 5)
+    lr=0.001  batch_size=32
+    params=3,803  epochs=50
+    train_loss=0.266091  val_loss=0.278786
+    threshold(p99)=1.295301
+
+  lr_5e-4:
+    filters=(16, 8, 4)  kernels=(7, 5, 3)
+    lr=0.0005  batch_size=32
+    params=2,939  epochs=50
+    train_loss=0.303252  val_loss=0.305988
+    threshold(p99)=1.508028
+
+  minimal_8-4-2_k5-3-3:
+    filters=(8, 4, 2)  kernels=(5, 3, 3)
+    lr=0.001  batch_size=32
+    params=769  epochs=50
+    train_loss=0.351778  val_loss=0.334600
+    threshold(p99)=1.796144
+
+  narrow_8-4-2:
+    filters=(8, 4, 2)  kernels=(7, 5, 3)
+    lr=0.001  batch_size=32
+    params=1,025  epochs=50
+    train_loss=0.370764  val_loss=0.364388
+    threshold(p99)=1.919877
+
+  lr_1e-4:
+    filters=(16, 8, 4)  kernels=(7, 5, 3)
+    lr=0.0001  batch_size=32
+    params=2,939  epochs=50
+    train_loss=0.417841  val_loss=0.405430
+    threshold(p99)=2.156673
+
+
+NOTE: Window size experiments require re-running
+preprocessing/preprocess.py with a different WINDOW_SIZE,
+then re-running this script. Current window size: 50
