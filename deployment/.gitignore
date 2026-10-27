@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+validation/host_harness/build/
+arduino/FallDetection/build/

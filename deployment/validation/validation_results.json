@@ -1,0 +1,202 @@
+{
+  "provisional_threshold": 0.7799,
+  "training_p99_threshold": 1.3325676918029785,
+  "header_constants_vs_json": {
+    "mean_max_abs_diff": 3.960571204331131e-09,
+    "std_max_abs_diff": 4.7448731166355174e-08
+  },
+  "model_comparison": [
+    {
+      "dataset": "real_train: keras vs tflite_f32",
+      "n_windows": 1217,
+      "reconstruction_max_abs_diff": 0.0,
+      "reconstruction_mean_abs_diff": 0.0,
+      "mse_mean_ref": 0.24763,
+      "mse_mean_test": 0.24763,
+      "mse_mean_abs_diff": 0.0,
+      "mse_max_abs_diff": 0.0,
+      "mse_mean_rel_diff_pct": 0.0,
+      "mse_pearson_r": 1.0,
+      "decision_agreement_at_threshold": 1.0,
+      "decision_disagreements": 0
+    },
+    {
+      "dataset": "real_train: keras vs tflite_int8",
+      "n_windows": 1217,
+      "reconstruction_max_abs_diff": 0.62714,
+      "reconstruction_mean_abs_diff": 0.04802,
+      "mse_mean_ref": 0.24763,
+      "mse_mean_test": 0.25222,
+      "mse_mean_abs_diff": 0.00533,
+      "mse_max_abs_diff": 0.05792,
+      "mse_mean_rel_diff_pct": 3.498,
+      "mse_pearson_r": 0.999783,
+      "decision_agreement_at_threshold": 0.9926,
+      "decision_disagreements": 9
+    },
+    {
+      "dataset": "real_val: keras vs tflite_f32",
+      "n_windows": 305,
+      "reconstruction_max_abs_diff": 0.0,
+      "reconstruction_mean_abs_diff": 0.0,
+      "mse_mean_ref": 0.26016,
+      "mse_mean_test": 0.26016,
+      "mse_mean_abs_diff": 0.0,
+      "mse_max_abs_diff": 0.0,
+      "mse_mean_rel_diff_pct": 0.0,
+      "mse_pearson_r": 1.0,
+      "decision_agreement_at_threshold": 1.0,
+      "decision_disagreements": 0
+    },
+    {
+      "dataset": "real_val: keras vs tflite_int8",
+      "n_windows": 305,
+      "reconstruction_max_abs_diff": 0.62628,
+      "reconstruction_mean_abs_diff": 0.04764,
+      "mse_mean_ref": 0.26016,
+      "mse_mean_test": 0.26507,
+      "mse_mean_abs_diff": 0.00554,
+      "mse_max_abs_diff": 0.04954,
+      "mse_mean_rel_diff_pct": 3.484,
+      "mse_pearson_r": 0.999821,
+      "decision_agreement_at_threshold": 0.9934,
+      "decision_disagreements": 2
+    },
+    {
+      "dataset": "synthetic_falls: keras vs tflite_f32",
+      "n_windows": 200,
+      "reconstruction_max_abs_diff": 1e-05,
+      "reconstruction_mean_abs_diff": 0.0,
+      "mse_mean_ref": 1.03666,
+      "mse_mean_test": 1.03666,
+      "mse_mean_abs_diff": 0.0,
+      "mse_max_abs_diff": 0.0,
+      "mse_mean_rel_diff_pct": 0.0,
+      "mse_pearson_r": 1.0,
+      "decision_agreement_at_threshold": 1.0,
+      "decision_disagreements": 0
+    },
+    {
+      "dataset": "synthetic_falls: keras vs tflite_int8",
+      "n_windows": 200,
+      "reconstruction_max_abs_diff": 0.8613,
+      "reconstruction_mean_abs_diff": 0.05286,
+      "mse_mean_ref": 1.03666,
+      "mse_mean_test": 1.03935,
+      "mse_mean_abs_diff": 0.00927,
+      "mse_max_abs_diff": 0.09355,
+      "mse_mean_rel_diff_pct": 0.881,
+      "mse_pearson_r": 0.991289,
+      "decision_agreement_at_threshold": 1.0,
+      "decision_disagreements": 0
+    }
+  ],
+  "classification": {
+    "keras": {
+      "real_val_vs_synthetic_falls@0.7799": {
+        "threshold": 0.7799,
+        "TP": 199,
+        "FP": 30,
+        "TN": 275,
+        "FN": 1,
+        "accuracy": 0.9386,
+        "precision": 0.869,
+        "recall": 0.995
+      },
+      "real_val_vs_synthetic_falls@train_p99": {
+        "threshold": 1.3326,
+        "TP": 3,
+        "FP": 6,
+        "TN": 299,
+        "FN": 197,
+        "accuracy": 0.598,
+        "precision": 0.3333,
+        "recall": 0.015
+      },
+      "real_train_false_alarm_rate@0.7799": 0.1126
+    },
+    "tflite_f32": {
+      "real_val_vs_synthetic_falls@0.7799": {
+        "threshold": 0.7799,
+        "TP": 199,
+        "FP": 30,
+        "TN": 275,
+        "FN": 1,
+        "accuracy": 0.9386,
+        "precision": 0.869,
+        "recall": 0.995
+      },
+      "real_val_vs_synthetic_falls@train_p99": {
+        "threshold": 1.3326,
+        "TP": 3,
+        "FP": 6,
+        "TN": 299,
+        "FN": 197,
+        "accuracy": 0.598,
+        "precision": 0.3333,
+        "recall": 0.015
+      },
+      "real_train_false_alarm_rate@0.7799": 0.1126
+    },
+    "tflite_int8": {
+      "real_val_vs_synthetic_falls@0.7799": {
+        "threshold": 0.7799,
+        "TP": 199,
+        "FP": 32,
+        "TN": 273,
+        "FN": 1,
+        "accuracy": 0.9347,
+        "precision": 0.8615,
+        "recall": 0.995
+      },
+      "real_val_vs_synthetic_falls@train_p99": {
+        "threshold": 1.3326,
+        "TP": 3,
+        "FP": 6,
+        "TN": 299,
+        "FN": 197,
+        "accuracy": 0.598,
+        "precision": 0.3333,
+        "recall": 0.015
+      },
+      "real_train_false_alarm_rate@0.7799": 0.12
+    }
+  },
+  "recalibration": {
+    "method": "quantile mapping on REAL training-window MSE: find the INT8 threshold at the same percentile that 0.7799 occupies in the Keras training-MSE distribution",
+    "keras_percentile_of_0.7799": 88.74,
+    "int8_equivalent_threshold": 0.7967,
+    "int8_at_equivalent_threshold": {
+      "threshold": 0.7967,
+      "TP": 199,
+      "FP": 30,
+      "TN": 275,
+      "FN": 1,
+      "accuracy": 0.9386,
+      "precision": 0.869,
+      "recall": 0.995
+    }
+  },
+  "sampling_sensitivity_int8": {
+    "note": "Same raw CSVs, windowed per file (step 25). 'interp' = training-style linear interpolation; 'zoh' = firmware-style latest-sample-every-50ms.",
+    "n_windows": 1516,
+    "mse_mean_interp": 0.255,
+    "mse_mean_zoh": 0.3656,
+    "mse_median_interp": 0.0476,
+    "mse_median_zoh": 0.0507,
+    "false_alarm_rate_interp@0.7799": 0.1207,
+    "false_alarm_rate_zoh@0.7799": 0.2124
+  },
+  "gyro_bias_sensitivity_int8": {
+    "note": "REAL val windows with the training board's gyro offset removed, i.e. what an unbiased board would feed the model without GYRO_BIAS_MATCH.",
+    "training_gyro_rest_bias_dps": [
+      -1.4,
+      7.81,
+      2.99
+    ],
+    "mse_mean_original": 0.2651,
+    "mse_mean_bias_removed": 0.3749,
+    "false_alarm_rate_original@0.7799": 0.1049,
+    "false_alarm_rate_bias_removed@0.7799": 0.1311
+  }
+}

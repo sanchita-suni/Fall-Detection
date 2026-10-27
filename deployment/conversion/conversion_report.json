@@ -1,0 +1,59 @@
+{
+  "source_model": "model_output/fall_detection_model.keras",
+  "tensorflow_version": "2.21.0",
+  "keras_version": "3.15.1",
+  "params": 2939,
+  "representative_dataset": "data/processed/X_train.npy, all 1217 windows, fixed order",
+  "float32_tflite_bytes": 25032,
+  "int8_tflite_bytes": 19680,
+  "int8_ops": [
+    "ADD",
+    "CONCATENATION",
+    "CONV_2D",
+    "MAX_POOL_2D",
+    "MUL",
+    "PAD",
+    "RESHAPE"
+  ],
+  "io_quantization": {
+    "input": {
+      "shape": [
+        1,
+        50,
+        7
+      ],
+      "dtype": "int8",
+      "scale": 0.09505760669708252,
+      "zero_point": 18
+    },
+    "output": {
+      "shape": [
+        1,
+        50,
+        7
+      ],
+      "dtype": "int8",
+      "scale": 0.07645682990550995,
+      "zero_point": 11
+    }
+  },
+  "feature_order": [
+    "Accel_X",
+    "Accel_Y",
+    "Accel_Z",
+    "Gyro_X",
+    "Gyro_Y",
+    "Gyro_Z",
+    "Accel_Mag"
+  ],
+  "graph_changes": "UpSampling1D (lowers to TILE, unsupported in Arduino TFLM) re-expressed as Reshape+Concatenate; same trained weights",
+  "rebuilt_vs_trained_max_abs_diff": 0.0,
+  "training_gyro_rest_bias_dps": {
+    "value": [
+      -1.4,
+      7.81,
+      2.99
+    ],
+    "n_stationary_samples": 6435
+  }
+}
