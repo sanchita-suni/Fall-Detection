@@ -100,7 +100,7 @@ python deployment/conversion/convert_model.py
    25 new samples (1.25 s, 50 % overlap).
 4. Quantise → `Invoke()` → dequantise; score = MSE over all 50×7 values in
    normalised space (float input vs dequantised reconstruction) — the same
-   definition as `test_model.py`.
+   definition as [`evaluation/synthetic_sanity_check.py`](../evaluation/synthetic_sanity_check.py) (formerly `test_model.py`).
 5. `score > threshold` → raw anomaly. **Alert** after `CONSECUTIVE_REQUIRED` (2)
    anomalous windows in a row, then a `ALERT_COOLDOWN_MS` (10 s) cooldown.
 
@@ -216,7 +216,7 @@ TFLite Micro; the reference kernels match the firmware to ~1e-6).
 | INT8 TFLite | train (1,217) | 0.2476 → 0.2522 | 3.5 % | 0.9998 | 99.3 % (9 flips) |
 | INT8 TFLite | val (305) | 0.2602 → 0.2651 | 3.5 % | 0.9998 | 99.3 % (2 flips) |
 
-**Synthetic falls** (the `test_model.py` generator, seeded) — *not real falls*:
+**Synthetic falls** (the [`synthetic_sanity_check.py`](../evaluation/synthetic_sanity_check.py) generator, seeded) — *not real falls*:
 
 | Model @0.7799 | TP | FP | TN | FN | precision | recall |
 |---|---|---|---|---|---|---|
@@ -254,7 +254,7 @@ movement; the 2-window confirmation is there for that reason.
 | Magnitude | `sqrt(ax²+ay²+az²)` on raw g; training arrays reproduce it to 2e-7 ✔ |
 | Normalisation | header = `norm_params.json` (≤5e-8) ✔ |
 | Input shape | 1×50×7 int8, checked at boot ✔ |
-| MSE definition | same as `test_model.py`, verified in C ✔ |
+| MSE definition | same as `evaluation/synthetic_sanity_check.py`, verified in C ✔ |
 | Same IMU family | training data came from a Nano 33 BLE Sense (LSM9DS1) ✔ |
 | **Sampling** | **differs** — see below ⚠ |
 | **Gyro offset** | **board-specific** — handled by `GYRO_BIAS_MATCH` ⚠ |

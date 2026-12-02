@@ -1,0 +1,139 @@
+{
+  "description": "Leave-one-recording-out evaluation of the 16-8-4 baseline. Mean/std are over the 5 folds (unweighted); pooled = all held-out windows together.",
+  "seed": 42,
+  "architecture": {
+    "filters": [
+      16,
+      8,
+      4
+    ],
+    "kernels": [
+      7,
+      5,
+      3
+    ]
+  },
+  "hyperparameters": {
+    "lr": 0.001,
+    "epochs": 50,
+    "batch_size": 32,
+    "early_stopping_patience": 10,
+    "monitor": "last 20% of each training recording"
+  },
+  "folds": [
+    {
+      "held_out": "sitting1.csv",
+      "held_out_activity": "sitting",
+      "n_fit_windows": 900,
+      "n_monitor_windows": 221,
+      "n_held_out_windows": 390,
+      "epochs_trained": 50,
+      "fit_mse_mean": 0.2207,
+      "held_out_mse_mean": 1.0279,
+      "own_p99_threshold": 0.8184,
+      "false_alarm_rate_at_own_p99": 0.9821,
+      "false_alarm_rate_at_0.7799": 1.0,
+      "n_false_alarms_at_own_p99": 383,
+      "n_false_alarms_at_0.7799": 390
+    },
+    {
+      "held_out": "sitting2.csv",
+      "held_out_activity": "sitting",
+      "n_fit_windows": 829,
+      "n_monitor_windows": 203,
+      "n_held_out_windows": 479,
+      "epochs_trained": 50,
+      "fit_mse_mean": 0.2978,
+      "held_out_mse_mean": 8.6683,
+      "own_p99_threshold": 1.0498,
+      "false_alarm_rate_at_own_p99": 1.0,
+      "false_alarm_rate_at_0.7799": 1.0,
+      "n_false_alarms_at_own_p99": 479,
+      "n_false_alarms_at_0.7799": 479
+    },
+    {
+      "held_out": "walking1.csv",
+      "held_out_activity": "walking",
+      "n_fit_windows": 959,
+      "n_monitor_windows": 236,
+      "n_held_out_windows": 316,
+      "epochs_trained": 50,
+      "fit_mse_mean": 0.2416,
+      "held_out_mse_mean": 1.4015,
+      "own_p99_threshold": 2.2183,
+      "false_alarm_rate_at_own_p99": 0.1108,
+      "false_alarm_rate_at_0.7799": 0.8259,
+      "n_false_alarms_at_own_p99": 35,
+      "n_false_alarms_at_0.7799": 261
+    },
+    {
+      "held_out": "walking2.csv",
+      "held_out_activity": "walking",
+      "n_fit_windows": 1173,
+      "n_monitor_windows": 289,
+      "n_held_out_windows": 49,
+      "epochs_trained": 50,
+      "fit_mse_mean": 0.2243,
+      "held_out_mse_mean": 0.8072,
+      "own_p99_threshold": 1.2296,
+      "false_alarm_rate_at_own_p99": 0.0612,
+      "false_alarm_rate_at_0.7799": 0.4898,
+      "n_false_alarms_at_own_p99": 3,
+      "n_false_alarms_at_0.7799": 24
+    },
+    {
+      "held_out": "walking3.csv",
+      "held_out_activity": "walking",
+      "n_fit_windows": 987,
+      "n_monitor_windows": 243,
+      "n_held_out_windows": 282,
+      "epochs_trained": 50,
+      "fit_mse_mean": 0.2541,
+      "held_out_mse_mean": 0.3983,
+      "own_p99_threshold": 1.3393,
+      "false_alarm_rate_at_own_p99": 0.0355,
+      "false_alarm_rate_at_0.7799": 0.1773,
+      "n_false_alarms_at_own_p99": 10,
+      "n_false_alarms_at_0.7799": 50
+    }
+  ],
+  "summary": {
+    "held_out_mse_mean": {
+      "mean": 2.4606,
+      "std": 3.1208
+    },
+    "false_alarm_rate_at_own_p99": {
+      "mean": 0.4379,
+      "std": 0.4523
+    },
+    "false_alarm_rate_at_0.7799": {
+      "mean": 0.6986,
+      "std": 0.3204
+    },
+    "pooled_false_alarm_rate_at_own_p99": 0.6003,
+    "pooled_false_alarm_rate_at_0.7799": 0.7942
+  },
+  "random_split_reference": {
+    "description": "Deployed model, original stratified random split of overlapping windows (leaky).",
+    "n_train_windows": 1217,
+    "n_val_windows": 305,
+    "val_mse_mean": 0.2602,
+    "train_p99_threshold": 1.3326,
+    "false_alarm_rate_at_train_p99": 0.0197,
+    "false_alarm_rate_at_0.7799": 0.0984
+  },
+  "time_split_reference": {
+    "description": "All 5 recordings, split in time 60/20/20 (fit/monitor/test), no overlapping windows.",
+    "n_fit_windows": 907,
+    "n_monitor_windows": 298,
+    "n_held_out_windows": 298,
+    "epochs_trained": 50,
+    "fit_mse_mean": 0.2414,
+    "held_out_mse_mean": 0.1632,
+    "own_p99_threshold": 1.165,
+    "false_alarm_rate_at_own_p99": 0.0067,
+    "false_alarm_rate_at_0.7799": 0.0235,
+    "n_false_alarms_at_own_p99": 2,
+    "n_false_alarms_at_0.7799": 7
+  }
+}

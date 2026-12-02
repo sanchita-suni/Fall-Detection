@@ -1,0 +1,30 @@
+{
+  "description": "Synthetic sanity check. Normal = real validation windows (overlap training windows). Falls = synthetic noise windows with a 5-sample +3 sigma block on every feature. Pipeline check only; not evidence that real falls are detected.",
+  "seed": 42,
+  "n_normal_windows": 305,
+  "n_synthetic_fall_windows": 200,
+  "normal_mse_median": 0.0493,
+  "synthetic_fall_mse_median": 1.0299,
+  "at_firmware_threshold_0.7799": {
+    "threshold": 0.7799,
+    "TP": 199,
+    "FP": 30,
+    "TN": 275,
+    "FN": 1,
+    "accuracy": 0.9386,
+    "precision": 0.869,
+    "synthetic_recall": 0.995,
+    "false_alarm_rate_real_val": 0.0984
+  },
+  "at_training_p99": {
+    "threshold": 1.3326,
+    "TP": 3,
+    "FP": 6,
+    "TN": 299,
+    "FN": 197,
+    "accuracy": 0.598,
+    "precision": 0.3333,
+    "synthetic_recall": 0.015,
+    "false_alarm_rate_real_val": 0.0197
+  }
+}
