@@ -141,6 +141,17 @@ def make_windows(
     return np.array(X, dtype=np.float32), np.array(y, dtype=np.int32)
 
 
+def load_recording(path: Path, label: int, target_hz: int = TARGET_HZ):
+    """
+    Load one CSV and return (raw DataFrame, resampled DataFrame with
+    Accel_Mag). Used by main() here and by evaluation/grouped_split.py,
+    which windows each recording separately.
+    """
+    df_raw = load_file(path, label)
+    df_rsmp = add_magnitude(resample_df(df_raw, target_hz))
+    return df_raw, df_rsmp
+
+
 def compute_sampling_stats(df: pd.DataFrame) -> dict:
     """
     Return dict of sampling-rate stats for one file's DataFrame.
@@ -186,10 +197,8 @@ def main():
                 print(f"  WARNING: {path} not found — skipping")
                 continue
 
-            df_raw  = load_file(path, label)
+            df_raw, df_rsmp = load_recording(path, label)
             stats   = compute_sampling_stats(df_raw)
-            df_rsmp = resample_df(df_raw, TARGET_HZ)
-            df_rsmp = add_magnitude(df_rsmp)
             all_dfs.append(df_rsmp)
 
             report = {
