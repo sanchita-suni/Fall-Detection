@@ -292,7 +292,8 @@ lands at an impact threshold of about 1.37 g and a stillness threshold (std of |
 from 0.005 g to 1 g, or none), held-out fall recall at 5 % FAR ranges from 33 % to 97 %, and at
 1 % from 3 % to 65 %. It peaks with the stillness threshold near 0.13 g to 0.4 g, close to what
 the fall-tuned rule picks (0.15 g to 0.2 g). This sweep uses the test subjects, was not used to
-choose anything, and is saved as `results_rule_adl_sensitivity` in the JSON.
+choose anything, and is saved under `results_rule_adl_sensitivity` in
+[evaluation/results/sisfall.json](evaluation/results/sisfall.json).
 
 ![Recall per fall type](evaluation/figures/sisfall_recall_per_fall_type.png)
 

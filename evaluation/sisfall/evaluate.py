@@ -416,70 +416,71 @@ def mean_roc(rocs, grid):
     return np.mean([np.interp(grid, f, t) for f, t in rocs], axis=0)
 
 
-def fig_roc(per_split, agg, path, portfolio=None):
+def fig_roc(per_split, agg, path, style=None):
     grid = np.logspace(-3, 0, 400)
-    dets = FIG_DETECTORS if portfolio is None else portfolio["dets"]
-    fig, ax = plt.subplots(figsize=(8, 7.2) if portfolio is None else (16, 9),
-                           dpi=150 if portfolio is None else 100)
+    dets = FIG_DETECTORS if style is None else style["dets"]
+    fig, ax = plt.subplots(figsize=(8, 7.2) if style is None else (16, 9),
+                           dpi=150 if style is None else 100)
     styles = ["-", "--", ":", "-."]
     for j, det in enumerate(dets):
         tpr = mean_roc([p[det]["_roc"] for p in per_split], grid)
         auc = agg[det]["roc_auc"]["mean"]
-        color = COLORS[det] if portfolio is None else portfolio["colors"][j]
-        ax.plot(grid, tpr, color=color, linewidth=2 if portfolio is None else 3.5,
-                linestyle=styles[j], label=f"{LABELS[det]}  (AUC {auc:.3f})")
-    ref = "#9c9c9c" if portfolio is None else portfolio["muted"]
+        color = COLORS[det] if style is None else style["colors"][j]
+        ax.plot(grid, tpr, color=color, linewidth=2 if style is None else 3.5,
+                linestyle=styles[j],
+                label=f"{LABELS[det]}  (AUC {auc:.3f})" if style is None else style["labels"][det])
+    ref = "#9c9c9c" if style is None else style["muted"]
     ax.plot(grid, grid, color=ref, linewidth=1, linestyle=(0, (2, 3)))
     for far in TARGETS:
         ax.axvline(far, color=ref, linewidth=1, alpha=0.6)
         ax.text(far, 1.02, f"{far:.0%} FAR", color=ref, ha="center", va="bottom",
-                fontsize=9 if portfolio is None else 13)
+                fontsize=9 if style is None else 13)
     ax.set_xscale("log")
     ax.set_xlabel("False-alarm rate on ADL windows (log scale)")
     ax.set_ylabel("Share of impact windows detected")
     ax.set_title("SisFall, held-out subjects: window-level ROC (mean of 5 splits)", pad=22)
     ax.set_xlim(1e-3, 1)
     ax.set_ylim(0, 1.01)
-    if portfolio is None:
+    if style is None:
         style_standard(ax)
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False, ncol=2, fontsize=8)
     else:
-        apply_portfolio(fig, ax, portfolio)
+        apply_dark_style(fig, ax, style)
     fig.tight_layout()
     fig.savefig(path, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
-def fig_per_type(agg, path, target="5pct", portfolio=None):
-    dets = FIG_DETECTORS if portfolio is None else portfolio["dets"]
+def fig_per_type(agg, path, target="5pct", style=None):
+    dets = FIG_DETECTORS if style is None else style["dets"]
     x = np.arange(len(FALL_CODES))
     width = 0.8 / len(dets)
-    fig, ax = plt.subplots(figsize=(12, 5) if portfolio is None else (16, 8),
-                           dpi=150 if portfolio is None else 100)
+    fig, ax = plt.subplots(figsize=(12, 5) if style is None else (16, 8),
+                           dpi=150 if style is None else 100)
     hatches = ["", "//", "..", "xx"]
     for j, det in enumerate(dets):
         pt = agg[det]["targets"][target]["k2"]["test_falls"]["per_type"]
         m = np.array([pt[c]["mean"] for c in FALL_CODES])
         sd = np.array([pt[c]["std"] for c in FALL_CODES])
-        color = COLORS[det] if portfolio is None else portfolio["colors"][j]
-        edge = "white" if portfolio is None else portfolio["bg"]
+        color = COLORS[det] if style is None else style["colors"][j]
+        edge = "white" if style is None else style["bg"]
         yerr = np.vstack([np.minimum(sd, m), np.minimum(sd, 1 - m)])
         ax.bar(x + (j - (len(dets) - 1) / 2) * width, m, width * 0.92, yerr=yerr,
                color=color, edgecolor=edge, linewidth=0, hatch=hatches[j],
-               error_kw={"elinewidth": 1, "ecolor": "#666666" if portfolio is None else portfolio["muted"]},
-               label=LABELS[det])
+               error_kw={"elinewidth": 1, "ecolor": "#666666" if style is None else style["muted"]},
+               label=LABELS[det] if style is None else style["labels"][det])
     ax.set_xticks(x)
     ax.set_xticklabels([f"{c}\n{loader.FALL_NAMES[c]}" for c in FALL_CODES],
-                       rotation=60, ha="right", fontsize=8 if portfolio is None else 11)
+                       rotation=60, ha="right", fontsize=8 if style is None else 11)
     ax.set_ylim(0, 1.0)
     ax.set_ylabel("Fall trials detected (2-window rule)")
     ax.set_title(f"SisFall recall per fall type at {target.replace('pct', '%')} ADL false-alarm rate "
                  "(held-out subjects, mean and std of 5 splits)")
-    if portfolio is None:
+    if style is None:
         style_standard(ax)
         ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.07), ncol=2)
     else:
-        apply_portfolio(fig, ax, portfolio)
+        apply_dark_style(fig, ax, style)
     fig.tight_layout()
     fig.savefig(path, facecolor=fig.get_facecolor())
     plt.close(fig)
@@ -509,13 +510,13 @@ def fig_scores(per_split, agg, path):
     plt.close(fig)
 
 
-PORTFOLIO = {
+DARK_STYLE = {
     "bg": "#133524", "text": "#DCE6E0", "muted": "#9DB8AC",
     "colors": ["#D6BE8A", "#E3A497", "#9DB8AC"],
 }
 
 
-def apply_portfolio(fig, ax, p):
+def apply_dark_style(fig, ax, p):
     fig.set_facecolor(p["bg"])
     ax.set_facecolor(p["bg"])
     ax.spines[["top", "right"]].set_visible(False)
@@ -609,10 +610,11 @@ def main():
     fig_roc(per_split, agg, FIG_DIR / "sisfall_roc.png")
     fig_per_type(agg, FIG_DIR / "sisfall_recall_per_fall_type.png")
     fig_scores(per_split, agg, FIG_DIR / "sisfall_ae_score_distribution.png")
-    pf = dict(PORTFOLIO, dets=["ae_16_8_4", "rule_adl_only"], legend_loc="lower right")
-    fig_roc(per_split, agg, FIG_DIR / "sisfall_roc_portfolio.png", portfolio=pf)
-    fig_per_type(agg, FIG_DIR / "sisfall_recall_per_fall_type_portfolio.png",
-                 portfolio=dict(pf, legend_loc="above"))
+    dark = dict(DARK_STYLE, dets=["ae_16_8_4", "rule_impact_only"], legend_loc="lower right",
+              labels={"ae_16_8_4": "Autoencoder", "rule_impact_only": "Impact rule"})
+    fig_roc(per_split, agg, FIG_DIR / "sisfall_roc_dark.png", style=dark)
+    fig_per_type(agg, FIG_DIR / "sisfall_recall_per_fall_type_dark.png",
+                 style=dict(dark, legend_loc="above"))
     print(f"Wrote {RESULTS} and figures in {FIG_DIR}")
 
 
