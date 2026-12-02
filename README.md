@@ -6,8 +6,9 @@ IMU, and a window is flagged when the model reconstructs it badly. The model run
 as an INT8 TensorFlow Lite Micro model (see [deployment/](deployment/README.md)). It has not yet
 been tested on the physical board, and it has never seen a real fall from our own device. A
 leakage-free evaluation shows it does not yet generalise to a new recording session. A
-benchmark on the public SisFall dataset gives the first real-fall numbers for the method itself;
-there, a simple impact-plus-stillness rule beats the autoencoder.
+benchmark on the public SisFall dataset gives the first real-fall numbers for the method itself.
+There, a simple impact-plus-stillness rule beats the autoencoder when one of its thresholds is tuned
+on falls; tuned on normal motion only, as the autoencoder is, the best simple rule roughly matches it.
 Every number in this README is written by a script to a JSON file in the repository.
 
 > **Prototype only, not a medical or emergency device.**
@@ -252,8 +253,13 @@ files; both mirrors have 4,505. Nothing from SisFall is committed.
   low-pass and decimate 200 to 20 Hz, 2.5 s windows with 50 % overlap, z-score from training subjects.
 - By subject, 5 seeded splits of the young adults: 13 train, 4 validation, 6 test. Autoencoders train
   only on training subjects' ADLs.
-- Thresholds are set on validation subjects' ADL windows at a 1 % and 5 % false-alarm rate. The rule's
-  stillness threshold is also picked on validation subjects, using their falls, which favours the rule.
+- Thresholds are set on validation subjects' ADL windows at a 1 % and 5 % false-alarm rate. The rule
+  also has a stillness threshold, set two ways. **Tuned with falls**: picked to maximise recall on
+  validation subjects' falls, which favours the rule, since the autoencoders never see a fall.
+  **Tuned on ADLs only**: no fall data; of all the (impact, stillness) pairs that meet the target on
+  validation ADLs, the one where each check alone flags the same share of ADL windows, so the
+  false-alarm budget is split evenly. This criterion was fixed before any result was seen. A third
+  rule row drops the stillness check and keeps one impact threshold, also tuned on ADLs only.
 - A fall trial counts as detected if the firmware's alert logic (2 windows in a row, 10 s cooldown)
   fires between 2.5 s before and 6 s after the impact. False alarms are counted on test subjects' ADLs.
 - Mean and standard deviation over the 5 splits.
@@ -262,7 +268,9 @@ files; both mirrors have 4,505. Nothing from SisFall is committed.
 |---|---|---|---|---|---|
 | Autoencoder 16-8-4 (deployed architecture) | 24 % ± 16 | 70 % ± 27 | 8.0 / 29.1 | 0.949 ± 0.026 | 0.62 ± 0.14 |
 | Autoencoder 32-16-8 (sweep best) | 27 % ± 18 | 70 % ± 23 | 8.5 / 29.6 | 0.949 ± 0.026 | 0.63 ± 0.15 |
-| **Rule: impact followed by stillness** | **64 % ± 8** | **97 % ± 1** | 11.4 / 48.5 | **0.984 ± 0.006** | **0.90 ± 0.04** |
+| Rule: impact + stillness, tuned with falls | 64 % ± 8 | 97 % ± 1 | 11.4 / 48.5 | 0.984 ± 0.006 | 0.90 ± 0.04 |
+| Rule: impact + stillness, tuned on ADLs only | 6 % ± 3 | 35 % ± 5 | 12.2 / 51.5 | 0.767 ± 0.018 | 0.39 ± 0.03 |
+| Rule: impact only, tuned on ADLs only | 36 % ± 12 | 66 % ± 14 | 10.9 / 36.5 | 0.943 ± 0.022 | 0.69 ± 0.11 |
 | Autoencoder 16-8-4 on accel and gyro magnitude only (orientation-free) | 2 % ± 1 | 15 % ± 7 | 8.1 / 32.2 | 0.862 ± 0.022 | 0.33 ± 0.04 |
 
 FAR is the share of validation subjects' ADL windows above the threshold. "Falls detected" is the
@@ -271,8 +279,20 @@ containing the impact against all ADL windows (12 % positives). The rule raises 
 hour than the autoencoders at the same window FAR because its flagged windows are isolated spikes,
 each of which becomes an alert, while the autoencoders' flagged windows cluster in long runs (for
 example jogging) that the 10 s cooldown merges. Elderly ADLs, false alarms per hour at 1 % / 5 %:
-rule 1.2 / 16.0, deployed autoencoder 8.3 / 27.1. SE06's falls detected at 5 %: rule 80 %,
-deployed autoencoder 39 %. Everything, including the 1-window rule and recall per fall type, is in
+rule tuned with falls 1.2 / 16.0, rule tuned on ADLs only 5.1 / 39.8, impact-only rule 5.3 / 16.7,
+deployed autoencoder 8.3 / 27.1. SE06's falls detected at 5 %: 80 %, 27 %, 31 % and 39 % in the
+same order. Everything, including the 1-window rule, recall per fall type and the chosen thresholds
+per split, is in [evaluation/results/sisfall.json](evaluation/results/sisfall.json).
+
+**How much the ADL-only rule depends on its stillness threshold.** Without falls, nothing says
+where the stillness threshold should go: every (impact, stillness) pair that meets the target on
+validation ADLs is equally valid. On ADLs the two checks are strongly correlated, so the even split
+lands at an impact threshold of about 1.37 g and a stillness threshold (std of |a|) of about
+0.015 g at 5 %, which most held-out falls do not pass. Over the whole family (stillness threshold
+from 0.005 g to 1 g, or none), held-out fall recall at 5 % FAR ranges from 33 % to 97 %, and at
+1 % from 3 % to 65 %. It peaks with the stillness threshold near 0.13 g to 0.4 g, close to what
+the fall-tuned rule picks (0.15 g to 0.2 g). This sweep uses the test subjects, was not used to
+choose anything, and is saved under `results_rule_adl_sensitivity` in
 [evaluation/results/sisfall.json](evaluation/results/sisfall.json).
 
 ![Recall per fall type](evaluation/figures/sisfall_recall_per_fall_type.png)
@@ -281,17 +301,22 @@ Also: [ROC curves](evaluation/figures/sisfall_roc.png),
 [autoencoder score distributions](evaluation/figures/sisfall_ae_score_distribution.png).
 Reproduce with `bash evaluation/sisfall/run_all.sh` (about 1 hour on a 16-core CPU).
 
-**Conclusions.** The simple rule beats both autoencoders: it detects 97 % of held-out fall trials
-at a 5 % ADL false-alarm rate against 70 %, with a higher AUC and far less variation between splits.
-The likely reason is that a SisFall fall is a large impact followed by lying still, which is
-exactly what the rule encodes, while the autoencoder only measures "unlike the training ADLs", and
-vigorous ADLs such as jogging, stairs and jumps are as unlike as falls, so its threshold must sit
-high. It is also fragile: in one split a single very vigorous validation subject (SA07) more than
+**Conclusions.** How the rule is tuned decides the comparison. With its stillness threshold picked
+on validation falls, the rule beats both autoencoders: it detects 97 % of held-out fall trials at a
+5 % ADL false-alarm rate against 70 %, with a higher AUC and far less variation between splits. A
+SisFall fall is a large impact followed by lying still, which is exactly what the rule encodes.
+But the autoencoders never see a fall, and tuned the same way, on normal motion only, the rule does
+not win: the pre-set ADL-only version detects 35 %, and the simplest version, one impact threshold,
+detects 66 % at 5 % (36 % at 1 %, where the autoencoder detects 24 %) with a similar AUC (0.943
+against 0.949). So the rule's lead comes from knowing where to put the stillness threshold, which
+here took fall data; with no fall data at all, the simplest rule and the autoencoder are roughly
+level. The autoencoder only measures "unlike the training ADLs", and vigorous ADLs such as jogging,
+stairs and jumps are as unlike as falls, so its threshold must sit high. It is also fragile: in one split a single very vigorous validation subject (SA07) more than
 doubled the 5 % threshold and cut that split's recall to 16 %, against 80 % to 85 % in the other
 four splits. The autoencoder misses falls that start low and slow
 most: backward while seated (F14, 34 %), backward when sitting down (F11, 53 %), lateral while
 seated (F15, 55 %), lateral when sitting down (F12, 60 %) and forward while seated (F13, 63 %);
-the rule's weakest type is also F13 (87 %). The wider 32-16-8 model is no better than the deployed
+the fall-tuned rule's weakest type is also F13 (87 %). The wider 32-16-8 model is no better than the deployed
 16-8-4, and the orientation-free variant is much worse, so removing orientation that way discards
 most of what the model relies on. At these operating points every detector raises many false
 alarms per hour on SisFall's short, transition-heavy ADL trials, so none of these numbers is a
@@ -318,9 +343,11 @@ In addition:
 - **Gyro units follow the SisFall Readme** (0.061 deg/s per count). The ITG3200 datasheet implies
   0.0696, so absolute SisFall gyro values may be about 12 % low; comparisons within SisFall are
   unaffected.
-- **The rule baseline used validation falls** to choose its stillness threshold; the autoencoders
-  used no falls. The 5 splits resample the same 23 people, so the standard deviations understate
-  uncertainty for a new population.
+- **The fall-tuned rule used validation falls** to choose its stillness threshold; the
+  autoencoders used no falls. The ADL-only rows remove that advantage, but their stillness
+  threshold rests on a tie-break with no fall-based justification, and other tie-breaks give 33 %
+  to 97 % recall at 5 %. The 5 splits resample the same 23 people, so the standard deviations
+  understate uncertainty for a new population.
 - **The synthetic sanity check is not evidence of fall detection.**
 
 ---

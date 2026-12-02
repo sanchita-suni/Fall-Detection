@@ -203,34 +203,103 @@
     0.5,
     2.0
    ],
-   "T2_grid_g": [
-    0.02,
-    0.03,
-    0.05,
-    0.075,
-    0.1,
-    0.15,
-    0.2,
-    0.3,
-    null
-   ],
-   "T2_chosen_per_split": {
-    "1pct": [
+   "rule_tuned_with_falls": {
+    "T2_grid_g": [
+     0.02,
+     0.03,
+     0.05,
+     0.075,
+     0.1,
+     0.15,
      0.2,
-     0.15,
-     0.15,
-     0.15,
-     0.15
+     0.3,
+     null
     ],
-    "5pct": [
-     0.15,
-     0.15,
-     0.2,
-     0.15,
-     0.15
-    ]
+    "chosen_per_split": {
+     "1pct": {
+      "T1_g": [
+       3.5672,
+       3.5081,
+       3.4315,
+       3.3298,
+       3.5093
+      ],
+      "T2_g": [
+       0.2,
+       0.15,
+       0.15,
+       0.15,
+       0.15
+      ]
+     },
+     "5pct": {
+      "T1_g": [
+       2.1353,
+       2.1726,
+       2.2685,
+       1.9121,
+       1.9226
+      ],
+      "T2_g": [
+       0.15,
+       0.15,
+       0.2,
+       0.15,
+       0.15
+      ]
+     }
+    },
+    "note": "T1 set by the validation ADL FAR target; T2 chosen to maximise validation-subject fall recall."
    },
-   "note": "T1 set by the validation ADL FAR target; T2 chosen to maximise validation-subject fall recall. The autoencoders use no fall data."
+   "rule_adl_only": {
+    "T2_grid_g": {
+     "geomspace": [
+      0.005,
+      1.0,
+      81
+     ],
+     "plus": "no stillness check (inf)"
+    },
+    "chosen_per_split": {
+     "1pct": {
+      "T1_g": [
+       1.5147,
+       1.3517,
+       1.4934,
+       1.5102,
+       1.5695
+      ],
+      "T2_g": [
+       0.0074,
+       0.007,
+       0.0061,
+       0.0065,
+       0.007
+      ]
+     },
+     "5pct": {
+      "T1_g": [
+       1.3552,
+       1.3626,
+       1.3937,
+       1.3397,
+       1.3811
+      ],
+      "T2_g": [
+       0.0154,
+       0.0144,
+       0.0135,
+       0.0144,
+       0.0165
+      ]
+     }
+    },
+    "note": "No fall data. For each T2, T1 is set by the validation ADL FAR target; T2 is the one where the impact check alone and the stillness check alone flag the same share of validation ADL windows."
+   },
+   "rule_impact_only": {
+    "note": "No fall data, no stillness check: T1 on window max |a| set by the validation ADL FAR target."
+   },
+   "note": "The autoencoders use no fall data; rule_adl_only (criterion fixed before results) is the like-for-like comparison. See results_rule_adl_sensitivity for how much it depends on T2."
   }
  },
  "training": {
@@ -358,7 +427,9 @@
  "detectors": {
   "ae_16_8_4": "Autoencoder 16-8-4 (deployed arch.)",
   "ae_32_16_8": "Autoencoder 32-16-8 (sweep best)",
-  "rule": "Rule: impact + stillness",
+  "rule_tuned_with_falls": "Rule: impact + stillness, tuned with falls",
+  "rule_adl_only": "Rule: impact + stillness, tuned on ADLs only",
+  "rule_impact_only": "Rule: impact only, tuned on ADLs only",
   "ae_16_8_4_mag": "Autoencoder 16-8-4, |a| and |gyro| only"
  },
  "results": {
@@ -2050,7 +2121,7 @@
     "std": 0.0007
    }
   },
-  "rule": {
+  "rule_tuned_with_falls": {
    "targets": {
     "1pct": {
      "threshold": {
@@ -2068,6 +2139,10 @@
      "test_impact_window_recall": {
       "mean": 0.6351,
       "std": 0.0766
+     },
+     "rule_impact_T1_g": {
+      "mean": 3.4692,
+      "std": 0.0819
      },
      "rule_stillness_std_T2_g": {
       "mean": 0.16,
@@ -2487,6 +2562,10 @@
       "mean": 0.9659,
       "std": 0.0123
      },
+     "rule_impact_T1_g": {
+      "mean": 2.0822,
+      "std": 0.1415
+     },
      "rule_stillness_std_T2_g": {
       "mean": 0.16,
       "std": 0.02
@@ -2896,6 +2975,1736 @@
    "pr_auc": {
     "mean": 0.9021,
     "std": 0.0363
+   },
+   "positive_share": {
+    "mean": 0.1232,
+    "std": 0.0007
+   }
+  },
+  "rule_adl_only": {
+   "targets": {
+    "1pct": {
+     "threshold": {
+      "mean": 1.4879,
+      "std": 0.0727
+     },
+     "val_adl_window_far_achieved": {
+      "mean": 0.0101,
+      "std": 0.0001
+     },
+     "test_adl_window_far": {
+      "mean": 0.0097,
+      "std": 0.0052
+     },
+     "test_impact_window_recall": {
+      "mean": 0.047,
+      "std": 0.0256
+     },
+     "rule_impact_T1_g": {
+      "mean": 1.4879,
+      "std": 0.0727
+     },
+     "rule_stillness_std_T2_g": {
+      "mean": 0.0068,
+      "std": 0.0005
+     },
+     "val_adl_share_impact_check_alone": {
+      "mean": 0.4062,
+      "std": 0.0452
+     },
+     "val_adl_share_stillness_check_alone": {
+      "mean": 0.3955,
+      "std": 0.0116
+     },
+     "k2": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.0579,
+        "std": 0.0332
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.0579,
+        "std": 0.0332
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.1223,
+         "std": 0.0646
+        },
+        "F02": {
+         "mean": 0.02,
+         "std": 0.0267
+        },
+        "F03": {
+         "mean": 0.0067,
+         "std": 0.0133
+        },
+        "F04": {
+         "mean": 0.1667,
+         "std": 0.1033
+        },
+        "F05": {
+         "mean": 0.1,
+         "std": 0.0471
+        },
+        "F06": {
+         "mean": 0.02,
+         "std": 0.0163
+        },
+        "F07": {
+         "mean": 0.0533,
+         "std": 0.0909
+        },
+        "F08": {
+         "mean": 0.06,
+         "std": 0.0442
+        },
+        "F09": {
+         "mean": 0.0333,
+         "std": 0.0422
+        },
+        "F10": {
+         "mean": 0.0747,
+         "std": 0.0454
+        },
+        "F11": {
+         "mean": 0.0467,
+         "std": 0.034
+        },
+        "F12": {
+         "mean": 0.02,
+         "std": 0.0267
+        },
+        "F13": {
+         "mean": 0.06,
+         "std": 0.0327
+        },
+        "F14": {
+         "mean": 0.0133,
+         "std": 0.0163
+        },
+        "F15": {
+         "mean": 0.0733,
+         "std": 0.0573
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0641,
+        "std": 0.0338
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0641,
+        "std": 0.0338
+       },
+       "false_alarms_per_hour": {
+        "mean": 12.2368,
+        "std": 6.4591
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0287,
+        "std": 0.0107
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0287,
+        "std": 0.0107
+       },
+       "false_alarms_per_hour": {
+        "mean": 5.119,
+        "std": 1.9089
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.0133,
+        "std": 0.0207
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.0133,
+        "std": 0.0207
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F02": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F03": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F04": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F05": {
+         "mean": 0.08,
+         "std": 0.098
+        },
+        "F06": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F08": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F09": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F10": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F11": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F12": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F13": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F14": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F15": {
+         "mean": 0.0,
+         "std": 0.0
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     },
+     "k1": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.0579,
+        "std": 0.0332
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.0579,
+        "std": 0.0332
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.1223,
+         "std": 0.0646
+        },
+        "F02": {
+         "mean": 0.02,
+         "std": 0.0267
+        },
+        "F03": {
+         "mean": 0.0067,
+         "std": 0.0133
+        },
+        "F04": {
+         "mean": 0.1667,
+         "std": 0.1033
+        },
+        "F05": {
+         "mean": 0.1,
+         "std": 0.0471
+        },
+        "F06": {
+         "mean": 0.02,
+         "std": 0.0163
+        },
+        "F07": {
+         "mean": 0.0533,
+         "std": 0.0909
+        },
+        "F08": {
+         "mean": 0.06,
+         "std": 0.0442
+        },
+        "F09": {
+         "mean": 0.0333,
+         "std": 0.0422
+        },
+        "F10": {
+         "mean": 0.0747,
+         "std": 0.0454
+        },
+        "F11": {
+         "mean": 0.0467,
+         "std": 0.034
+        },
+        "F12": {
+         "mean": 0.02,
+         "std": 0.0267
+        },
+        "F13": {
+         "mean": 0.06,
+         "std": 0.0327
+        },
+        "F14": {
+         "mean": 0.0133,
+         "std": 0.0163
+        },
+        "F15": {
+         "mean": 0.0733,
+         "std": 0.0573
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0641,
+        "std": 0.0338
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0641,
+        "std": 0.0338
+       },
+       "false_alarms_per_hour": {
+        "mean": 12.2368,
+        "std": 6.4591
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0287,
+        "std": 0.0107
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0287,
+        "std": 0.0107
+       },
+       "false_alarms_per_hour": {
+        "mean": 5.119,
+        "std": 1.9089
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.0133,
+        "std": 0.0207
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.0133,
+        "std": 0.0207
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F02": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F03": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F04": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F05": {
+         "mean": 0.08,
+         "std": 0.098
+        },
+        "F06": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F08": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F09": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F10": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F11": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F12": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F13": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F14": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F15": {
+         "mean": 0.0,
+         "std": 0.0
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     }
+    },
+    "5pct": {
+     "threshold": {
+      "mean": 1.3665,
+      "std": 0.019
+     },
+     "val_adl_window_far_achieved": {
+      "mean": 0.0501,
+      "std": 0.0001
+     },
+     "test_adl_window_far": {
+      "mean": 0.0461,
+      "std": 0.0057
+     },
+     "test_impact_window_recall": {
+      "mean": 0.2988,
+      "std": 0.0455
+     },
+     "rule_impact_T1_g": {
+      "mean": 1.3665,
+      "std": 0.019
+     },
+     "rule_stillness_std_T2_g": {
+      "mean": 0.0148,
+      "std": 0.001
+     },
+     "val_adl_share_impact_check_alone": {
+      "mean": 0.494,
+      "std": 0.0122
+     },
+     "val_adl_share_stillness_check_alone": {
+      "mean": 0.495,
+      "std": 0.0074
+     },
+     "k2": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.3464,
+        "std": 0.0466
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.3473,
+        "std": 0.0466
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.4931,
+         "std": 0.0638
+        },
+        "F02": {
+         "mean": 0.16,
+         "std": 0.0573
+        },
+        "F03": {
+         "mean": 0.2467,
+         "std": 0.0933
+        },
+        "F04": {
+         "mean": 0.5067,
+         "std": 0.0854
+        },
+        "F05": {
+         "mean": 0.4933,
+         "std": 0.0533
+        },
+        "F06": {
+         "mean": 0.2333,
+         "std": 0.0943
+        },
+        "F07": {
+         "mean": 0.3533,
+         "std": 0.136
+        },
+        "F08": {
+         "mean": 0.4733,
+         "std": 0.0533
+        },
+        "F09": {
+         "mean": 0.2133,
+         "std": 0.1147
+        },
+        "F10": {
+         "mean": 0.4595,
+         "std": 0.062
+        },
+        "F11": {
+         "mean": 0.32,
+         "std": 0.0748
+        },
+        "F12": {
+         "mean": 0.24,
+         "std": 0.0998
+        },
+        "F13": {
+         "mean": 0.4667,
+         "std": 0.0699
+        },
+        "F14": {
+         "mean": 0.2267,
+         "std": 0.0929
+        },
+        "F15": {
+         "mean": 0.3133,
+         "std": 0.1392
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.2696,
+        "std": 0.0371
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.2696,
+        "std": 0.0371
+       },
+       "false_alarms_per_hour": {
+        "mean": 51.4667,
+        "std": 7.1431
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.2236,
+        "std": 0.0203
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.2236,
+        "std": 0.0203
+       },
+       "false_alarms_per_hour": {
+        "mean": 39.8408,
+        "std": 3.6117
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.2747,
+        "std": 0.0466
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.2747,
+        "std": 0.0466
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F02": {
+         "mean": 0.2,
+         "std": 0.0
+        },
+        "F03": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F04": {
+         "mean": 0.4,
+         "std": 0.0
+        },
+        "F05": {
+         "mean": 0.52,
+         "std": 0.098
+        },
+        "F06": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F08": {
+         "mean": 1.0,
+         "std": 0.0
+        },
+        "F09": {
+         "mean": 0.08,
+         "std": 0.098
+        },
+        "F10": {
+         "mean": 0.48,
+         "std": 0.16
+        },
+        "F11": {
+         "mean": 0.2,
+         "std": 0.0
+        },
+        "F12": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F13": {
+         "mean": 0.16,
+         "std": 0.196
+        },
+        "F14": {
+         "mean": 0.6,
+         "std": 0.1265
+        },
+        "F15": {
+         "mean": 0.44,
+         "std": 0.1497
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     },
+     "k1": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.3464,
+        "std": 0.0466
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.3477,
+        "std": 0.0466
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.4931,
+         "std": 0.0638
+        },
+        "F02": {
+         "mean": 0.16,
+         "std": 0.0573
+        },
+        "F03": {
+         "mean": 0.2467,
+         "std": 0.0933
+        },
+        "F04": {
+         "mean": 0.5067,
+         "std": 0.0854
+        },
+        "F05": {
+         "mean": 0.4933,
+         "std": 0.0533
+        },
+        "F06": {
+         "mean": 0.2333,
+         "std": 0.0943
+        },
+        "F07": {
+         "mean": 0.3533,
+         "std": 0.136
+        },
+        "F08": {
+         "mean": 0.4733,
+         "std": 0.0533
+        },
+        "F09": {
+         "mean": 0.2133,
+         "std": 0.1147
+        },
+        "F10": {
+         "mean": 0.4595,
+         "std": 0.062
+        },
+        "F11": {
+         "mean": 0.32,
+         "std": 0.0748
+        },
+        "F12": {
+         "mean": 0.24,
+         "std": 0.0998
+        },
+        "F13": {
+         "mean": 0.4667,
+         "std": 0.0699
+        },
+        "F14": {
+         "mean": 0.2267,
+         "std": 0.0929
+        },
+        "F15": {
+         "mean": 0.3133,
+         "std": 0.1392
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.27,
+        "std": 0.0372
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.27,
+        "std": 0.0372
+       },
+       "false_alarms_per_hour": {
+        "mean": 51.5481,
+        "std": 7.166
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.2236,
+        "std": 0.0203
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.2236,
+        "std": 0.0203
+       },
+       "false_alarms_per_hour": {
+        "mean": 39.8408,
+        "std": 3.6117
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.2747,
+        "std": 0.0466
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.2747,
+        "std": 0.0466
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.04,
+         "std": 0.08
+        },
+        "F02": {
+         "mean": 0.2,
+         "std": 0.0
+        },
+        "F03": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F04": {
+         "mean": 0.4,
+         "std": 0.0
+        },
+        "F05": {
+         "mean": 0.52,
+         "std": 0.098
+        },
+        "F06": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F08": {
+         "mean": 1.0,
+         "std": 0.0
+        },
+        "F09": {
+         "mean": 0.08,
+         "std": 0.098
+        },
+        "F10": {
+         "mean": 0.48,
+         "std": 0.16
+        },
+        "F11": {
+         "mean": 0.2,
+         "std": 0.0
+        },
+        "F12": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F13": {
+         "mean": 0.16,
+         "std": 0.196
+        },
+        "F14": {
+         "mean": 0.6,
+         "std": 0.1265
+        },
+        "F15": {
+         "mean": 0.44,
+         "std": 0.1497
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     }
+    }
+   },
+   "roc_auc": {
+    "mean": 0.767,
+    "std": 0.0175
+   },
+   "pr_auc": {
+    "mean": 0.3949,
+    "std": 0.0336
+   },
+   "positive_share": {
+    "mean": 0.1232,
+    "std": 0.0007
+   }
+  },
+  "rule_impact_only": {
+   "targets": {
+    "1pct": {
+     "threshold": {
+      "mean": 4.3909,
+      "std": 0.3432
+     },
+     "val_adl_window_far_achieved": {
+      "mean": 0.0101,
+      "std": 0.0001
+     },
+     "test_adl_window_far": {
+      "mean": 0.0185,
+      "std": 0.0127
+     },
+     "test_impact_window_recall": {
+      "mean": 0.3601,
+      "std": 0.1159
+     },
+     "rule_impact_T1_g": {
+      "mean": 4.3909,
+      "std": 0.3432
+     },
+     "rule_stillness_std_T2_g": null,
+     "k2": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.3634,
+        "std": 0.1173
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.3634,
+        "std": 0.1173
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.3184,
+         "std": 0.1585
+        },
+        "F02": {
+         "mean": 0.66,
+         "std": 0.1254
+        },
+        "F03": {
+         "mean": 0.56,
+         "std": 0.1692
+        },
+        "F04": {
+         "mean": 0.58,
+         "std": 0.1558
+        },
+        "F05": {
+         "mean": 0.6133,
+         "std": 0.1628
+        },
+        "F06": {
+         "mean": 0.38,
+         "std": 0.1204
+        },
+        "F07": {
+         "mean": 0.3667,
+         "std": 0.1011
+        },
+        "F08": {
+         "mean": 0.2,
+         "std": 0.1282
+        },
+        "F09": {
+         "mean": 0.3533,
+         "std": 0.1893
+        },
+        "F10": {
+         "mean": 0.2917,
+         "std": 0.1628
+        },
+        "F11": {
+         "mean": 0.2267,
+         "std": 0.0772
+        },
+        "F12": {
+         "mean": 0.22,
+         "std": 0.147
+        },
+        "F13": {
+         "mean": 0.1067,
+         "std": 0.1181
+        },
+        "F14": {
+         "mean": 0.2933,
+         "std": 0.0975
+        },
+        "F15": {
+         "mean": 0.28,
+         "std": 0.1258
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0571,
+        "std": 0.0346
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0311,
+        "std": 0.0173
+       },
+       "false_alarms_per_hour": {
+        "mean": 10.8996,
+        "std": 6.6165
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0296,
+        "std": 0.0053
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.004,
+        "std": 0.0009
+       },
+       "false_alarms_per_hour": {
+        "mean": 5.2777,
+        "std": 0.9357
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.12,
+        "std": 0.0553
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.12,
+        "std": 0.0553
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F02": {
+         "mean": 0.56,
+         "std": 0.196
+        },
+        "F03": {
+         "mean": 0.76,
+         "std": 0.32
+        },
+        "F04": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F05": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F06": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F08": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F09": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F10": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F11": {
+         "mean": 0.36,
+         "std": 0.2653
+        },
+        "F12": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F13": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F14": {
+         "mean": 0.12,
+         "std": 0.098
+        },
+        "F15": {
+         "mean": 0.0,
+         "std": 0.0
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     },
+     "k1": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.3634,
+        "std": 0.1173
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.3634,
+        "std": 0.1173
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.3184,
+         "std": 0.1585
+        },
+        "F02": {
+         "mean": 0.66,
+         "std": 0.1254
+        },
+        "F03": {
+         "mean": 0.56,
+         "std": 0.1692
+        },
+        "F04": {
+         "mean": 0.58,
+         "std": 0.1558
+        },
+        "F05": {
+         "mean": 0.6133,
+         "std": 0.1628
+        },
+        "F06": {
+         "mean": 0.38,
+         "std": 0.1204
+        },
+        "F07": {
+         "mean": 0.3667,
+         "std": 0.1011
+        },
+        "F08": {
+         "mean": 0.2,
+         "std": 0.1282
+        },
+        "F09": {
+         "mean": 0.3533,
+         "std": 0.1893
+        },
+        "F10": {
+         "mean": 0.2917,
+         "std": 0.1628
+        },
+        "F11": {
+         "mean": 0.2267,
+         "std": 0.0772
+        },
+        "F12": {
+         "mean": 0.22,
+         "std": 0.147
+        },
+        "F13": {
+         "mean": 0.1067,
+         "std": 0.1181
+        },
+        "F14": {
+         "mean": 0.2933,
+         "std": 0.0975
+        },
+        "F15": {
+         "mean": 0.28,
+         "std": 0.1258
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0584,
+        "std": 0.0353
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0311,
+        "std": 0.0173
+       },
+       "false_alarms_per_hour": {
+        "mean": 11.1431,
+        "std": 6.7463
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.031,
+        "std": 0.0057
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.004,
+        "std": 0.0009
+       },
+       "false_alarms_per_hour": {
+        "mean": 5.5158,
+        "std": 1.0148
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.12,
+        "std": 0.0553
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.12,
+        "std": 0.0553
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F02": {
+         "mean": 0.56,
+         "std": 0.196
+        },
+        "F03": {
+         "mean": 0.76,
+         "std": 0.32
+        },
+        "F04": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F05": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F06": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F08": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F09": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F10": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F11": {
+         "mean": 0.36,
+         "std": 0.2653
+        },
+        "F12": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F13": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F14": {
+         "mean": 0.12,
+         "std": 0.098
+        },
+        "F15": {
+         "mean": 0.0,
+         "std": 0.0
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     }
+    },
+    "5pct": {
+     "threshold": {
+      "mean": 3.4588,
+      "std": 0.2001
+     },
+     "val_adl_window_far_achieved": {
+      "mean": 0.0501,
+      "std": 0.0001
+     },
+     "test_adl_window_far": {
+      "mean": 0.0624,
+      "std": 0.0208
+     },
+     "test_impact_window_recall": {
+      "mean": 0.6549,
+      "std": 0.1335
+     },
+     "rule_impact_T1_g": {
+      "mean": 3.4588,
+      "std": 0.2001
+     },
+     "rule_stillness_std_T2_g": null,
+     "k2": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.6622,
+        "std": 0.1355
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.6622,
+        "std": 0.1355
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.6706,
+         "std": 0.1896
+        },
+        "F02": {
+         "mean": 0.94,
+         "std": 0.1041
+        },
+        "F03": {
+         "mean": 0.8133,
+         "std": 0.1857
+        },
+        "F04": {
+         "mean": 0.9067,
+         "std": 0.08
+        },
+        "F05": {
+         "mean": 0.9,
+         "std": 0.0966
+        },
+        "F06": {
+         "mean": 0.72,
+         "std": 0.0653
+        },
+        "F07": {
+         "mean": 0.6933,
+         "std": 0.142
+        },
+        "F08": {
+         "mean": 0.5733,
+         "std": 0.1497
+        },
+        "F09": {
+         "mean": 0.6667,
+         "std": 0.1955
+        },
+        "F10": {
+         "mean": 0.6103,
+         "std": 0.2456
+        },
+        "F11": {
+         "mean": 0.52,
+         "std": 0.1046
+        },
+        "F12": {
+         "mean": 0.5733,
+         "std": 0.2102
+        },
+        "F13": {
+         "mean": 0.2867,
+         "std": 0.1628
+        },
+        "F14": {
+         "mean": 0.56,
+         "std": 0.1181
+        },
+        "F15": {
+         "mean": 0.5,
+         "std": 0.1838
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.191,
+        "std": 0.0538
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.1211,
+        "std": 0.0349
+       },
+       "false_alarms_per_hour": {
+        "mean": 36.4611,
+        "std": 10.2996
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0938,
+        "std": 0.0244
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0234,
+        "std": 0.0069
+       },
+       "false_alarms_per_hour": {
+        "mean": 16.7062,
+        "std": 4.3404
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.3147,
+        "std": 0.0748
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.3147,
+        "std": 0.0748
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.12,
+         "std": 0.16
+        },
+        "F02": {
+         "mean": 0.84,
+         "std": 0.08
+        },
+        "F03": {
+         "mean": 1.0,
+         "std": 0.0
+        },
+        "F04": {
+         "mean": 0.36,
+         "std": 0.196
+        },
+        "F05": {
+         "mean": 0.28,
+         "std": 0.204
+        },
+        "F06": {
+         "mean": 0.2,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.16,
+         "std": 0.08
+        },
+        "F08": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F09": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F10": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F11": {
+         "mean": 0.92,
+         "std": 0.098
+        },
+        "F12": {
+         "mean": 0.16,
+         "std": 0.08
+        },
+        "F13": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F14": {
+         "mean": 0.4,
+         "std": 0.2191
+        },
+        "F15": {
+         "mean": 0.28,
+         "std": 0.16
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     },
+     "k1": {
+      "test_falls": {
+       "recall": {
+        "mean": 0.6622,
+        "std": 0.1355
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.6622,
+        "std": 0.1355
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.6706,
+         "std": 0.1896
+        },
+        "F02": {
+         "mean": 0.94,
+         "std": 0.1041
+        },
+        "F03": {
+         "mean": 0.8133,
+         "std": 0.1857
+        },
+        "F04": {
+         "mean": 0.9067,
+         "std": 0.08
+        },
+        "F05": {
+         "mean": 0.9,
+         "std": 0.0966
+        },
+        "F06": {
+         "mean": 0.72,
+         "std": 0.0653
+        },
+        "F07": {
+         "mean": 0.6933,
+         "std": 0.142
+        },
+        "F08": {
+         "mean": 0.5733,
+         "std": 0.1497
+        },
+        "F09": {
+         "mean": 0.6667,
+         "std": 0.1955
+        },
+        "F10": {
+         "mean": 0.6103,
+         "std": 0.2456
+        },
+        "F11": {
+         "mean": 0.52,
+         "std": 0.1046
+        },
+        "F12": {
+         "mean": 0.5733,
+         "std": 0.2102
+        },
+        "F13": {
+         "mean": 0.2867,
+         "std": 0.1628
+        },
+        "F14": {
+         "mean": 0.56,
+         "std": 0.1181
+        },
+        "F15": {
+         "mean": 0.5,
+         "std": 0.1838
+        }
+       },
+       "n_trials": {
+        "mean": 449.2,
+        "std": 0.9798
+       }
+      },
+      "test_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.1957,
+        "std": 0.0547
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.1215,
+        "std": 0.0344
+       },
+       "false_alarms_per_hour": {
+        "mean": 37.355,
+        "std": 10.4745
+       },
+       "n_trials": {
+        "mean": 469.2,
+        "std": 2.5612
+       },
+       "hours": {
+        "mean": 2.4583,
+        "std": 0.0178
+       }
+      },
+      "elderly_adl": {
+       "false_alarms_per_trial": {
+        "mean": 0.0953,
+        "std": 0.0238
+       },
+       "share_of_trials_with_false_alarm": {
+        "mean": 0.0234,
+        "std": 0.0069
+       },
+       "false_alarms_per_hour": {
+        "mean": 16.9839,
+        "std": 4.238
+       },
+       "n_trials": {
+        "mean": 898.0,
+        "std": 0.0
+       },
+       "hours": {
+        "mean": 5.0401,
+        "std": 0.0
+       }
+      },
+      "se06_falls": {
+       "recall": {
+        "mean": 0.3147,
+        "std": 0.0748
+       },
+       "recall_any_alert_in_trial": {
+        "mean": 0.3147,
+        "std": 0.0748
+       },
+       "per_type": {
+        "F01": {
+         "mean": 0.12,
+         "std": 0.16
+        },
+        "F02": {
+         "mean": 0.84,
+         "std": 0.08
+        },
+        "F03": {
+         "mean": 1.0,
+         "std": 0.0
+        },
+        "F04": {
+         "mean": 0.36,
+         "std": 0.196
+        },
+        "F05": {
+         "mean": 0.28,
+         "std": 0.204
+        },
+        "F06": {
+         "mean": 0.2,
+         "std": 0.0
+        },
+        "F07": {
+         "mean": 0.16,
+         "std": 0.08
+        },
+        "F08": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F09": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F10": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F11": {
+         "mean": 0.92,
+         "std": 0.098
+        },
+        "F12": {
+         "mean": 0.16,
+         "std": 0.08
+        },
+        "F13": {
+         "mean": 0.0,
+         "std": 0.0
+        },
+        "F14": {
+         "mean": 0.4,
+         "std": 0.2191
+        },
+        "F15": {
+         "mean": 0.28,
+         "std": 0.16
+        }
+       },
+       "n_trials": {
+        "mean": 75.0,
+        "std": 0.0
+       }
+      }
+     }
+    }
+   },
+   "roc_auc": {
+    "mean": 0.9431,
+    "std": 0.0218
+   },
+   "pr_auc": {
+    "mean": 0.6909,
+    "std": 0.1071
    },
    "positive_share": {
     "mean": 0.1232,
@@ -3747,6 +5556,945 @@
    }
   }
  },
+ "results_rule_adl_sensitivity": {
+  "note": "Diagnostic, uses held-out test subjects; not used to choose any threshold. Every row meets the target on validation ADL windows. K = 2.",
+  "T2_g": [
+   0.005,
+   0.0053,
+   0.0057,
+   0.0061,
+   0.0065,
+   0.007,
+   0.0074,
+   0.0079,
+   0.0085,
+   0.0091,
+   0.0097,
+   0.0104,
+   0.0111,
+   0.0118,
+   0.0126,
+   0.0135,
+   0.0144,
+   0.0154,
+   0.0165,
+   0.0176,
+   0.0188,
+   0.0201,
+   0.0215,
+   0.0229,
+   0.0245,
+   0.0262,
+   0.028,
+   0.0299,
+   0.0319,
+   0.0341,
+   0.0365,
+   0.039,
+   0.0416,
+   0.0445,
+   0.0475,
+   0.0508,
+   0.0543,
+   0.058,
+   0.0619,
+   0.0662,
+   0.0707,
+   0.0756,
+   0.0807,
+   0.0863,
+   0.0922,
+   0.0985,
+   0.1052,
+   0.1124,
+   0.1201,
+   0.1283,
+   0.1371,
+   0.1465,
+   0.1565,
+   0.1673,
+   0.1787,
+   0.191,
+   0.204,
+   0.218,
+   0.2329,
+   0.2489,
+   0.2659,
+   0.2841,
+   0.3036,
+   0.3244,
+   0.3466,
+   0.3703,
+   0.3957,
+   0.4227,
+   0.4517,
+   0.4826,
+   0.5157,
+   0.551,
+   0.5887,
+   0.629,
+   0.6721,
+   0.7181,
+   0.7673,
+   0.8198,
+   0.8759,
+   0.9359,
+   1.0,
+   null
+  ],
+  "1pct": {
+   "T1_g_mean": [
+    1.2005,
+    1.2803,
+    1.3069,
+    1.3674,
+    1.4318,
+    1.5119,
+    1.6662,
+    1.7817,
+    1.8425,
+    1.8819,
+    1.9911,
+    2.1217,
+    2.227,
+    2.3844,
+    2.4557,
+    2.5343,
+    2.5864,
+    2.6649,
+    2.7468,
+    2.7773,
+    2.8197,
+    2.9005,
+    2.9189,
+    2.9189,
+    2.9531,
+    3.0013,
+    3.0629,
+    3.0702,
+    3.1242,
+    3.1343,
+    3.1541,
+    3.2353,
+    3.2618,
+    3.2673,
+    3.284,
+    3.2889,
+    3.3045,
+    3.3232,
+    3.3441,
+    3.3506,
+    3.3826,
+    3.4021,
+    3.4029,
+    3.4051,
+    3.4051,
+    3.4161,
+    3.4324,
+    3.4385,
+    3.4401,
+    3.4549,
+    3.4549,
+    3.4549,
+    3.4712,
+    3.4765,
+    3.4765,
+    3.4962,
+    3.5144,
+    3.5407,
+    3.5681,
+    3.5686,
+    3.5832,
+    3.6077,
+    3.6114,
+    3.6264,
+    3.6312,
+    3.6373,
+    3.6485,
+    3.6609,
+    3.696,
+    3.696,
+    3.7252,
+    3.7493,
+    3.7522,
+    3.7702,
+    3.7798,
+    3.8376,
+    3.8694,
+    3.9283,
+    4.0047,
+    4.0366,
+    4.0737,
+    4.3909
+   ],
+   "test_fall_recall_mean": [
+    0.1594,
+    0.1127,
+    0.106,
+    0.0868,
+    0.0775,
+    0.0632,
+    0.0329,
+    0.0311,
+    0.032,
+    0.0343,
+    0.0343,
+    0.0369,
+    0.0414,
+    0.0378,
+    0.0525,
+    0.0628,
+    0.0743,
+    0.0823,
+    0.0917,
+    0.1113,
+    0.1193,
+    0.13,
+    0.1429,
+    0.1656,
+    0.1838,
+    0.207,
+    0.2173,
+    0.2377,
+    0.244,
+    0.2622,
+    0.2814,
+    0.2912,
+    0.3041,
+    0.3232,
+    0.3415,
+    0.3762,
+    0.3958,
+    0.4324,
+    0.4528,
+    0.4782,
+    0.4902,
+    0.509,
+    0.5281,
+    0.5553,
+    0.5704,
+    0.5864,
+    0.5922,
+    0.6074,
+    0.6189,
+    0.6278,
+    0.6359,
+    0.6412,
+    0.6408,
+    0.6457,
+    0.6488,
+    0.6457,
+    0.6395,
+    0.6328,
+    0.6186,
+    0.6181,
+    0.6159,
+    0.6074,
+    0.6065,
+    0.6025,
+    0.5994,
+    0.5981,
+    0.5954,
+    0.5923,
+    0.5811,
+    0.5811,
+    0.5678,
+    0.554,
+    0.5536,
+    0.5455,
+    0.5411,
+    0.521,
+    0.5072,
+    0.4858,
+    0.4614,
+    0.4529,
+    0.4417,
+    0.3634
+   ],
+   "test_fall_recall_min_over_splits": [
+    0.1138,
+    0.04,
+    0.0556,
+    0.0289,
+    0.0311,
+    0.0268,
+    0.0178,
+    0.0156,
+    0.0156,
+    0.02,
+    0.0156,
+    0.0156,
+    0.0179,
+    0.0134,
+    0.0268,
+    0.0379,
+    0.0424,
+    0.0536,
+    0.058,
+    0.0804,
+    0.0893,
+    0.1027,
+    0.1116,
+    0.1317,
+    0.1362,
+    0.1629,
+    0.1622,
+    0.1756,
+    0.1667,
+    0.1867,
+    0.1911,
+    0.1933,
+    0.2,
+    0.2089,
+    0.2356,
+    0.26,
+    0.2756,
+    0.3133,
+    0.32,
+    0.3333,
+    0.3511,
+    0.3711,
+    0.3889,
+    0.4178,
+    0.4311,
+    0.4489,
+    0.4644,
+    0.4733,
+    0.48,
+    0.4933,
+    0.5044,
+    0.5089,
+    0.5,
+    0.5089,
+    0.5111,
+    0.5,
+    0.4933,
+    0.4867,
+    0.42,
+    0.42,
+    0.4267,
+    0.4244,
+    0.4244,
+    0.4267,
+    0.4267,
+    0.4267,
+    0.4178,
+    0.4089,
+    0.3956,
+    0.3956,
+    0.3889,
+    0.3822,
+    0.3822,
+    0.3778,
+    0.3711,
+    0.3578,
+    0.3467,
+    0.3467,
+    0.3067,
+    0.3067,
+    0.2978,
+    0.1533
+   ],
+   "test_fall_recall_max_over_splits": [
+    0.2254,
+    0.1911,
+    0.1875,
+    0.1518,
+    0.1429,
+    0.1205,
+    0.0578,
+    0.0533,
+    0.0556,
+    0.0556,
+    0.0556,
+    0.06,
+    0.0711,
+    0.0667,
+    0.0822,
+    0.0844,
+    0.1044,
+    0.1044,
+    0.12,
+    0.1533,
+    0.1689,
+    0.1844,
+    0.2,
+    0.2444,
+    0.2711,
+    0.3067,
+    0.32,
+    0.3467,
+    0.3689,
+    0.3844,
+    0.4044,
+    0.4044,
+    0.42,
+    0.4467,
+    0.4444,
+    0.4889,
+    0.5133,
+    0.567,
+    0.5982,
+    0.6317,
+    0.6183,
+    0.6429,
+    0.6629,
+    0.6897,
+    0.6987,
+    0.721,
+    0.7143,
+    0.7232,
+    0.7344,
+    0.7299,
+    0.7366,
+    0.7411,
+    0.7433,
+    0.7455,
+    0.7478,
+    0.7411,
+    0.7411,
+    0.7366,
+    0.7344,
+    0.7321,
+    0.7321,
+    0.7254,
+    0.721,
+    0.7188,
+    0.7188,
+    0.7143,
+    0.7121,
+    0.7031,
+    0.6942,
+    0.6942,
+    0.6875,
+    0.6875,
+    0.6875,
+    0.6607,
+    0.6607,
+    0.6161,
+    0.6161,
+    0.5938,
+    0.5379,
+    0.5201,
+    0.5,
+    0.48
+   ],
+   "test_adl_false_alarms_per_hour_mean": [
+    12.7959,
+    11.6594,
+    12.3162,
+    12.7275,
+    13.7833,
+    12.7218,
+    10.3427,
+    9.6938,
+    10.4314,
+    11.0804,
+    10.431,
+    10.021,
+    9.9383,
+    8.7954,
+    8.8807,
+    8.877,
+    9.4496,
+    9.5356,
+    9.3707,
+    10.6698,
+    11.075,
+    10.502,
+    10.4194,
+    10.8262,
+    11.2305,
+    11.231,
+    10.824,
+    10.9872,
+    11.3904,
+    11.55,
+    11.7126,
+    11.1444,
+    10.9811,
+    11.1444,
+    11.3884,
+    11.4725,
+    11.5528,
+    11.39,
+    11.3868,
+    11.7117,
+    11.1387,
+    10.9777,
+    11.1393,
+    11.711,
+    11.711,
+    11.7099,
+    11.3843,
+    11.5459,
+    11.4645,
+    11.304,
+    11.304,
+    11.304,
+    11.3854,
+    11.8752,
+    11.8752,
+    11.3893,
+    11.2297,
+    11.2308,
+    10.9875,
+    11.1496,
+    11.6383,
+    11.5578,
+    11.3122,
+    11.6383,
+    11.7197,
+    11.555,
+    11.553,
+    11.2269,
+    10.9807,
+    11.0625,
+    11.7113,
+    11.5535,
+    11.7986,
+    11.9609,
+    11.9632,
+    11.4715,
+    11.472,
+    10.7346,
+    8.8621,
+    8.9393,
+    8.938,
+    10.8996
+   ],
+   "range_of_mean_recall": [
+    0.0311,
+    0.6488
+   ]
+  },
+  "5pct": {
+   "T1_g_mean": [
+    1.0966,
+    1.1024,
+    1.1105,
+    1.1226,
+    1.134,
+    1.1463,
+    1.1565,
+    1.1729,
+    1.1829,
+    1.2009,
+    1.2179,
+    1.238,
+    1.2559,
+    1.2746,
+    1.286,
+    1.3212,
+    1.3522,
+    1.3871,
+    1.4283,
+    1.446,
+    1.4768,
+    1.5202,
+    1.5359,
+    1.5437,
+    1.5572,
+    1.5965,
+    1.6113,
+    1.6353,
+    1.6616,
+    1.6831,
+    1.6938,
+    1.705,
+    1.7126,
+    1.7194,
+    1.7313,
+    1.7386,
+    1.7598,
+    1.7735,
+    1.7905,
+    1.811,
+    1.836,
+    1.8509,
+    1.8825,
+    1.9062,
+    1.9228,
+    1.9298,
+    1.9469,
+    1.9684,
+    1.991,
+    2.0072,
+    2.029,
+    2.0478,
+    2.085,
+    2.1204,
+    2.1481,
+    2.1737,
+    2.2059,
+    2.2502,
+    2.2953,
+    2.324,
+    2.3623,
+    2.3959,
+    2.4054,
+    2.4321,
+    2.4379,
+    2.458,
+    2.4814,
+    2.5089,
+    2.5202,
+    2.5484,
+    2.5645,
+    2.5854,
+    2.6182,
+    2.713,
+    2.7769,
+    2.8429,
+    2.9251,
+    3.0467,
+    3.2217,
+    3.3035,
+    3.3348,
+    3.4588
+   ],
+   "test_fall_recall_mean": [
+    0.3687,
+    0.3803,
+    0.3994,
+    0.3985,
+    0.4017,
+    0.4003,
+    0.4092,
+    0.4039,
+    0.4155,
+    0.4079,
+    0.3909,
+    0.3856,
+    0.3763,
+    0.3767,
+    0.39,
+    0.3696,
+    0.3526,
+    0.3433,
+    0.3317,
+    0.3446,
+    0.357,
+    0.3601,
+    0.3677,
+    0.3917,
+    0.4167,
+    0.4323,
+    0.4452,
+    0.4626,
+    0.4786,
+    0.5044,
+    0.5329,
+    0.5645,
+    0.5917,
+    0.6149,
+    0.6407,
+    0.6785,
+    0.6977,
+    0.7324,
+    0.7667,
+    0.7881,
+    0.8206,
+    0.8486,
+    0.862,
+    0.878,
+    0.8927,
+    0.9118,
+    0.9256,
+    0.9346,
+    0.9466,
+    0.9608,
+    0.9653,
+    0.9666,
+    0.9675,
+    0.9689,
+    0.9706,
+    0.9724,
+    0.9697,
+    0.9671,
+    0.9684,
+    0.9662,
+    0.9626,
+    0.96,
+    0.9591,
+    0.9595,
+    0.9586,
+    0.9573,
+    0.9542,
+    0.951,
+    0.9502,
+    0.9448,
+    0.9404,
+    0.9364,
+    0.9319,
+    0.9128,
+    0.8967,
+    0.8767,
+    0.8531,
+    0.8166,
+    0.7512,
+    0.7241,
+    0.7107,
+    0.6622
+   ],
+   "test_fall_recall_min_over_splits": [
+    0.3058,
+    0.3058,
+    0.3259,
+    0.3393,
+    0.3326,
+    0.346,
+    0.346,
+    0.3467,
+    0.3444,
+    0.3444,
+    0.3259,
+    0.3304,
+    0.3244,
+    0.3178,
+    0.3178,
+    0.2689,
+    0.2644,
+    0.2578,
+    0.28,
+    0.2889,
+    0.2867,
+    0.2844,
+    0.2946,
+    0.3192,
+    0.3438,
+    0.3489,
+    0.3644,
+    0.3867,
+    0.4067,
+    0.4241,
+    0.4509,
+    0.4844,
+    0.5112,
+    0.5312,
+    0.5603,
+    0.5978,
+    0.6138,
+    0.654,
+    0.6956,
+    0.7232,
+    0.7589,
+    0.7933,
+    0.7969,
+    0.808,
+    0.8371,
+    0.8594,
+    0.8862,
+    0.8996,
+    0.9133,
+    0.9333,
+    0.9422,
+    0.9489,
+    0.9444,
+    0.9489,
+    0.9533,
+    0.9578,
+    0.9533,
+    0.9533,
+    0.9533,
+    0.9511,
+    0.94,
+    0.9356,
+    0.9356,
+    0.9356,
+    0.9356,
+    0.9333,
+    0.9267,
+    0.92,
+    0.92,
+    0.92,
+    0.9178,
+    0.9133,
+    0.9022,
+    0.8533,
+    0.8067,
+    0.7911,
+    0.7711,
+    0.7311,
+    0.6,
+    0.5778,
+    0.5533,
+    0.4044
+   ],
+   "test_fall_recall_max_over_splits": [
+    0.4732,
+    0.4911,
+    0.5067,
+    0.5089,
+    0.5246,
+    0.5179,
+    0.5179,
+    0.4911,
+    0.5201,
+    0.5045,
+    0.4866,
+    0.4888,
+    0.4554,
+    0.4353,
+    0.4378,
+    0.4422,
+    0.4289,
+    0.4156,
+    0.4022,
+    0.4222,
+    0.4578,
+    0.4511,
+    0.4622,
+    0.4911,
+    0.5089,
+    0.5111,
+    0.5289,
+    0.5422,
+    0.5667,
+    0.6044,
+    0.6333,
+    0.6533,
+    0.6711,
+    0.6867,
+    0.7232,
+    0.7634,
+    0.7812,
+    0.817,
+    0.8482,
+    0.8616,
+    0.8884,
+    0.9152,
+    0.9308,
+    0.9487,
+    0.9531,
+    0.9643,
+    0.9688,
+    0.9777,
+    0.9844,
+    0.9911,
+    0.9888,
+    0.9888,
+    0.9911,
+    0.9888,
+    0.9866,
+    0.9866,
+    0.9844,
+    0.9821,
+    0.9844,
+    0.9844,
+    0.9821,
+    0.9799,
+    0.9777,
+    0.9799,
+    0.9799,
+    0.9799,
+    0.9754,
+    0.9732,
+    0.971,
+    0.9688,
+    0.9688,
+    0.9621,
+    0.9598,
+    0.94,
+    0.9378,
+    0.9062,
+    0.8884,
+    0.8661,
+    0.8348,
+    0.7991,
+    0.7946,
+    0.7857
+   ],
+   "test_adl_false_alarms_per_hour_mean": [
+    33.9987,
+    37.095,
+    38.795,
+    40.9936,
+    40.5872,
+    42.9392,
+    45.0415,
+    45.1212,
+    46.9204,
+    46.9336,
+    49.6122,
+    48.0662,
+    49.4569,
+    49.2015,
+    50.8143,
+    51.3011,
+    52.11,
+    51.8618,
+    50.4649,
+    51.8404,
+    51.5188,
+    51.3475,
+    52.8074,
+    53.6981,
+    53.6929,
+    52.4825,
+    52.6446,
+    52.007,
+    51.4342,
+    51.2662,
+    51.1011,
+    51.6689,
+    51.6666,
+    51.665,
+    51.5045,
+    51.6671,
+    51.0995,
+    50.529,
+    50.7737,
+    49.958,
+    49.7971,
+    49.9586,
+    49.2227,
+    48.9048,
+    48.498,
+    48.5762,
+    48.4093,
+    48.0032,
+    47.8436,
+    47.5196,
+    48.1726,
+    48.4189,
+    47.6053,
+    47.6888,
+    48.0903,
+    47.9225,
+    48.0832,
+    48.3327,
+    47.357,
+    46.8672,
+    47.1219,
+    48.2593,
+    48.5824,
+    47.9314,
+    47.9302,
+    47.9325,
+    47.2822,
+    46.7142,
+    46.6307,
+    45.7355,
+    45.3266,
+    45.0022,
+    44.9185,
+    42.4695,
+    41.5672,
+    41.7287,
+    43.1062,
+    41.6593,
+    36.7997,
+    35.3324,
+    36.5439,
+    36.4611
+   ],
+   "range_of_mean_recall": [
+    0.3317,
+    0.9724
+   ]
+  }
+ },
  "per_split": [
   {
    "ae_16_8_4": {
@@ -4267,13 +7015,14 @@
     "pr_auc": 0.8068,
     "positive_share": 0.1234
    },
-   "rule": {
+   "rule_tuned_with_falls": {
     "targets": {
      "1pct": {
       "threshold": 3.5672,
       "val_adl_window_far_achieved": 0.01,
       "test_adl_window_far": 0.0075,
       "test_impact_window_recall": 0.6767,
+      "rule_impact_T1_g": 3.5672,
       "rule_stillness_std_T2_g": 0.2,
       "k2": {
        "test_falls": {
@@ -4401,6 +7150,7 @@
       "val_adl_window_far_achieved": 0.0502,
       "test_adl_window_far": 0.0457,
       "test_impact_window_recall": 0.9756,
+      "rule_impact_T1_g": 2.1353,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -4526,6 +7276,536 @@
     },
     "roc_auc": 0.9892,
     "pr_auc": 0.9411,
+    "positive_share": 0.1234
+   },
+   "rule_adl_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 1.5147,
+      "val_adl_window_far_achieved": 0.0102,
+      "test_adl_window_far": 0.0138,
+      "test_impact_window_recall": 0.0511,
+      "rule_impact_T1_g": 1.5147,
+      "rule_stillness_std_T2_g": 0.0074,
+      "val_adl_share_impact_check_alone": 0.3817,
+      "val_adl_share_stillness_check_alone": 0.3996,
+      "k2": {
+       "test_falls": {
+        "recall": 0.0578,
+        "recall_any_alert_in_trial": 0.0578,
+        "per_type": {
+         "F01": 0.0667,
+         "F02": 0.0667,
+         "F03": 0.0,
+         "F04": 0.1333,
+         "F05": 0.0333,
+         "F06": 0.0333,
+         "F07": 0.0,
+         "F08": 0.0333,
+         "F09": 0.0667,
+         "F10": 0.1,
+         "F11": 0.0667,
+         "F12": 0.0667,
+         "F13": 0.0667,
+         "F14": 0.0333,
+         "F15": 0.1
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0896,
+        "share_of_trials_with_false_alarm": 0.0896,
+        "false_alarms_per_hour": 17.0943,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0345,
+        "share_of_trials_with_false_alarm": 0.0345,
+        "false_alarms_per_hour": 6.1507,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0,
+        "recall_any_alert_in_trial": 0.0,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.0578,
+        "recall_any_alert_in_trial": 0.0578,
+        "per_type": {
+         "F01": 0.0667,
+         "F02": 0.0667,
+         "F03": 0.0,
+         "F04": 0.1333,
+         "F05": 0.0333,
+         "F06": 0.0333,
+         "F07": 0.0,
+         "F08": 0.0333,
+         "F09": 0.0667,
+         "F10": 0.1,
+         "F11": 0.0667,
+         "F12": 0.0667,
+         "F13": 0.0667,
+         "F14": 0.0333,
+         "F15": 0.1
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0896,
+        "share_of_trials_with_false_alarm": 0.0896,
+        "false_alarms_per_hour": 17.0943,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0345,
+        "share_of_trials_with_false_alarm": 0.0345,
+        "false_alarms_per_hour": 6.1507,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0,
+        "recall_any_alert_in_trial": 0.0,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 1.3552,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.0483,
+      "test_impact_window_recall": 0.3733,
+      "rule_impact_T1_g": 1.3552,
+      "rule_stillness_std_T2_g": 0.0154,
+      "val_adl_share_impact_check_alone": 0.5033,
+      "val_adl_share_stillness_check_alone": 0.4972,
+      "k2": {
+       "test_falls": {
+        "recall": 0.4156,
+        "recall_any_alert_in_trial": 0.4178,
+        "per_type": {
+         "F01": 0.5,
+         "F02": 0.2667,
+         "F03": 0.1333,
+         "F04": 0.5,
+         "F05": 0.5333,
+         "F06": 0.3667,
+         "F07": 0.3667,
+         "F08": 0.4667,
+         "F09": 0.4333,
+         "F10": 0.5667,
+         "F11": 0.4,
+         "F12": 0.3333,
+         "F13": 0.5,
+         "F14": 0.3333,
+         "F15": 0.5333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2878,
+        "share_of_trials_with_false_alarm": 0.2878,
+        "false_alarms_per_hour": 54.946,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2405,
+        "share_of_trials_with_false_alarm": 0.2405,
+        "false_alarms_per_hour": 42.8567,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.3067,
+        "recall_any_alert_in_trial": 0.3067,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.6,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.2,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.4,
+         "F14": 0.6,
+         "F15": 0.6
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.4156,
+        "recall_any_alert_in_trial": 0.4178,
+        "per_type": {
+         "F01": 0.5,
+         "F02": 0.2667,
+         "F03": 0.1333,
+         "F04": 0.5,
+         "F05": 0.5333,
+         "F06": 0.3667,
+         "F07": 0.3667,
+         "F08": 0.4667,
+         "F09": 0.4333,
+         "F10": 0.5667,
+         "F11": 0.4,
+         "F12": 0.3333,
+         "F13": 0.5,
+         "F14": 0.3333,
+         "F15": 0.5333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2878,
+        "share_of_trials_with_false_alarm": 0.2878,
+        "false_alarms_per_hour": 54.946,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2405,
+        "share_of_trials_with_false_alarm": 0.2405,
+        "false_alarms_per_hour": 42.8567,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.3067,
+        "recall_any_alert_in_trial": 0.3067,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.6,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.2,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.4,
+         "F14": 0.6,
+         "F15": 0.6
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.798,
+    "pr_auc": 0.4603,
+    "positive_share": 0.1234
+   },
+   "rule_impact_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 4.0576,
+      "val_adl_window_far_achieved": 0.0102,
+      "test_adl_window_far": 0.0105,
+      "test_impact_window_recall": 0.4756,
+      "rule_impact_T1_g": 4.0576,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.48,
+        "recall_any_alert_in_trial": 0.48,
+        "per_type": {
+         "F01": 0.4333,
+         "F02": 0.7333,
+         "F03": 0.6667,
+         "F04": 0.7667,
+         "F05": 0.7667,
+         "F06": 0.4333,
+         "F07": 0.5333,
+         "F08": 0.2333,
+         "F09": 0.6,
+         "F10": 0.4,
+         "F11": 0.2333,
+         "F12": 0.3667,
+         "F13": 0.3333,
+         "F14": 0.2667,
+         "F15": 0.4333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0384,
+        "share_of_trials_with_false_alarm": 0.0299,
+        "false_alarms_per_hour": 7.3261,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0356,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 6.3491,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.1867,
+        "recall_any_alert_in_trial": 0.1867,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.8,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.48,
+        "recall_any_alert_in_trial": 0.48,
+        "per_type": {
+         "F01": 0.4333,
+         "F02": 0.7333,
+         "F03": 0.6667,
+         "F04": 0.7667,
+         "F05": 0.7667,
+         "F06": 0.4333,
+         "F07": 0.5333,
+         "F08": 0.2333,
+         "F09": 0.6,
+         "F10": 0.4,
+         "F11": 0.2333,
+         "F12": 0.3667,
+         "F13": 0.3333,
+         "F14": 0.2667,
+         "F15": 0.4333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0405,
+        "share_of_trials_with_false_alarm": 0.0299,
+        "false_alarms_per_hour": 7.7331,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0379,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 6.746,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.1867,
+        "recall_any_alert_in_trial": 0.1867,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.8,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 3.3643,
+      "val_adl_window_far_achieved": 0.05,
+      "test_adl_window_far": 0.0457,
+      "test_impact_window_recall": 0.75,
+      "rule_impact_T1_g": 3.3643,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.7578,
+        "recall_any_alert_in_trial": 0.7578,
+        "per_type": {
+         "F01": 0.7667,
+         "F02": 1.0,
+         "F03": 0.9333,
+         "F04": 0.9667,
+         "F05": 0.9667,
+         "F06": 0.7333,
+         "F07": 0.8333,
+         "F08": 0.5667,
+         "F09": 0.8,
+         "F10": 0.7667,
+         "F11": 0.4667,
+         "F12": 0.7667,
+         "F13": 0.5333,
+         "F14": 0.6,
+         "F15": 0.6667
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1578,
+        "share_of_trials_with_false_alarm": 0.1151,
+        "false_alarms_per_hour": 30.1185,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.1069,
+        "share_of_trials_with_false_alarm": 0.0278,
+        "false_alarms_per_hour": 19.0474,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.3467,
+        "recall_any_alert_in_trial": 0.3467,
+        "per_type": {
+         "F01": 0.2,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.4,
+         "F05": 0.4,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 1.0,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.4,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.7578,
+        "recall_any_alert_in_trial": 0.7578,
+        "per_type": {
+         "F01": 0.7667,
+         "F02": 1.0,
+         "F03": 0.9333,
+         "F04": 0.9667,
+         "F05": 0.9667,
+         "F06": 0.7333,
+         "F07": 0.8333,
+         "F08": 0.5667,
+         "F09": 0.8,
+         "F10": 0.7667,
+         "F11": 0.4667,
+         "F12": 0.7667,
+         "F13": 0.5333,
+         "F14": 0.6,
+         "F15": 0.6667
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1642,
+        "share_of_trials_with_false_alarm": 0.1151,
+        "false_alarms_per_hour": 31.3396,
+        "n_trials": 469,
+        "hours": 2.457
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.108,
+        "share_of_trials_with_false_alarm": 0.0278,
+        "false_alarms_per_hour": 19.2458,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.3467,
+        "recall_any_alert_in_trial": 0.3467,
+        "per_type": {
+         "F01": 0.2,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.4,
+         "F05": 0.4,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 1.0,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.4,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.9664,
+    "pr_auc": 0.8246,
     "positive_share": 0.1234
    },
    "ae_16_8_4_mag": {
@@ -5307,13 +8587,14 @@
     "pr_auc": 0.7269,
     "positive_share": 0.1236
    },
-   "rule": {
+   "rule_tuned_with_falls": {
     "targets": {
      "1pct": {
       "threshold": 3.5081,
       "val_adl_window_far_achieved": 0.0102,
       "test_adl_window_far": 0.0049,
       "test_impact_window_recall": 0.6127,
+      "rule_impact_T1_g": 3.5081,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -5441,6 +8722,7 @@
       "val_adl_window_far_achieved": 0.0502,
       "test_adl_window_far": 0.0428,
       "test_impact_window_recall": 0.9565,
+      "rule_impact_T1_g": 2.1726,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -5566,6 +8848,536 @@
     },
     "roc_auc": 0.9872,
     "pr_auc": 0.9301,
+    "positive_share": 0.1236
+   },
+   "rule_adl_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 1.3517,
+      "val_adl_window_far_achieved": 0.0099,
+      "test_adl_window_far": 0.0173,
+      "test_impact_window_recall": 0.0938,
+      "rule_impact_T1_g": 1.3517,
+      "rule_stillness_std_T2_g": 0.007,
+      "val_adl_share_impact_check_alone": 0.491,
+      "val_adl_share_stillness_check_alone": 0.4017,
+      "k2": {
+       "test_falls": {
+        "recall": 0.1205,
+        "recall_any_alert_in_trial": 0.1205,
+        "per_type": {
+         "F01": 0.2414,
+         "F02": 0.0333,
+         "F03": 0.0333,
+         "F04": 0.3333,
+         "F05": 0.1333,
+         "F06": 0.0,
+         "F07": 0.2333,
+         "F08": 0.1333,
+         "F09": 0.1,
+         "F10": 0.1379,
+         "F11": 0.1,
+         "F12": 0.0333,
+         "F13": 0.1,
+         "F14": 0.0333,
+         "F15": 0.1667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1135,
+        "share_of_trials_with_false_alarm": 0.1135,
+        "false_alarms_per_hour": 21.694,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0468,
+        "share_of_trials_with_false_alarm": 0.0468,
+        "false_alarms_per_hour": 8.3332,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0533,
+        "recall_any_alert_in_trial": 0.0533,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.2,
+         "F05": 0.2,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.2,
+         "F09": 0.0,
+         "F10": 0.2,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.1205,
+        "recall_any_alert_in_trial": 0.1205,
+        "per_type": {
+         "F01": 0.2414,
+         "F02": 0.0333,
+         "F03": 0.0333,
+         "F04": 0.3333,
+         "F05": 0.1333,
+         "F06": 0.0,
+         "F07": 0.2333,
+         "F08": 0.1333,
+         "F09": 0.1,
+         "F10": 0.1379,
+         "F11": 0.1,
+         "F12": 0.0333,
+         "F13": 0.1,
+         "F14": 0.0333,
+         "F15": 0.1667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1135,
+        "share_of_trials_with_false_alarm": 0.1135,
+        "false_alarms_per_hour": 21.694,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0468,
+        "share_of_trials_with_false_alarm": 0.0468,
+        "false_alarms_per_hour": 8.3332,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0533,
+        "recall_any_alert_in_trial": 0.0533,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.2,
+         "F05": 0.2,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.2,
+         "F09": 0.0,
+         "F10": 0.2,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 1.3626,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.0471,
+      "test_impact_window_recall": 0.2902,
+      "rule_impact_T1_g": 1.3626,
+      "rule_stillness_std_T2_g": 0.0144,
+      "val_adl_share_impact_check_alone": 0.4859,
+      "val_adl_share_stillness_check_alone": 0.5032,
+      "k2": {
+       "test_falls": {
+        "recall": 0.346,
+        "recall_any_alert_in_trial": 0.346,
+        "per_type": {
+         "F01": 0.4828,
+         "F02": 0.1667,
+         "F03": 0.3333,
+         "F04": 0.5,
+         "F05": 0.4333,
+         "F06": 0.2333,
+         "F07": 0.4333,
+         "F08": 0.4667,
+         "F09": 0.2,
+         "F10": 0.4828,
+         "F11": 0.3,
+         "F12": 0.2,
+         "F13": 0.5333,
+         "F14": 0.1,
+         "F15": 0.3333
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2891,
+        "share_of_trials_with_false_alarm": 0.2891,
+        "false_alarms_per_hour": 55.2584,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2216,
+        "share_of_trials_with_false_alarm": 0.2216,
+        "false_alarms_per_hour": 39.4837,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2533,
+        "recall_any_alert_in_trial": 0.2533,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.6,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.0,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.6,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.346,
+        "recall_any_alert_in_trial": 0.346,
+        "per_type": {
+         "F01": 0.4828,
+         "F02": 0.1667,
+         "F03": 0.3333,
+         "F04": 0.5,
+         "F05": 0.4333,
+         "F06": 0.2333,
+         "F07": 0.4333,
+         "F08": 0.4667,
+         "F09": 0.2,
+         "F10": 0.4828,
+         "F11": 0.3,
+         "F12": 0.2,
+         "F13": 0.5333,
+         "F14": 0.1,
+         "F15": 0.3333
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2891,
+        "share_of_trials_with_false_alarm": 0.2891,
+        "false_alarms_per_hour": 55.2584,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2216,
+        "share_of_trials_with_false_alarm": 0.2216,
+        "false_alarms_per_hour": 39.4837,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2533,
+        "recall_any_alert_in_trial": 0.2533,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.6,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.0,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.6,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.7579,
+    "pr_auc": 0.3676,
+    "positive_share": 0.1236
+   },
+   "rule_impact_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 4.5119,
+      "val_adl_window_far_achieved": 0.0099,
+      "test_adl_window_far": 0.0085,
+      "test_impact_window_recall": 0.327,
+      "rule_impact_T1_g": 4.5119,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.3326,
+        "recall_any_alert_in_trial": 0.3326,
+        "per_type": {
+         "F01": 0.2759,
+         "F02": 0.5333,
+         "F03": 0.5667,
+         "F04": 0.5667,
+         "F05": 0.6333,
+         "F06": 0.3333,
+         "F07": 0.3,
+         "F08": 0.1333,
+         "F09": 0.1667,
+         "F10": 0.2414,
+         "F11": 0.3333,
+         "F12": 0.1667,
+         "F13": 0.0667,
+         "F14": 0.4333,
+         "F15": 0.2333
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0171,
+        "share_of_trials_with_false_alarm": 0.0021,
+        "false_alarms_per_hour": 3.2746,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.029,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 5.1587,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0933,
+        "recall_any_alert_in_trial": 0.0933,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.6,
+         "F03": 0.6,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.3326,
+        "recall_any_alert_in_trial": 0.3326,
+        "per_type": {
+         "F01": 0.2759,
+         "F02": 0.5333,
+         "F03": 0.5667,
+         "F04": 0.5667,
+         "F05": 0.6333,
+         "F06": 0.3333,
+         "F07": 0.3,
+         "F08": 0.1333,
+         "F09": 0.1667,
+         "F10": 0.2414,
+         "F11": 0.3333,
+         "F12": 0.1667,
+         "F13": 0.0667,
+         "F14": 0.4333,
+         "F15": 0.2333
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0171,
+        "share_of_trials_with_false_alarm": 0.0021,
+        "false_alarms_per_hour": 3.2746,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.029,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 5.1587,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0933,
+        "recall_any_alert_in_trial": 0.0933,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.6,
+         "F03": 0.6,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 3.4693,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.0384,
+      "test_impact_window_recall": 0.6607,
+      "rule_impact_T1_g": 3.4693,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.6719,
+        "recall_any_alert_in_trial": 0.6719,
+        "per_type": {
+         "F01": 0.8276,
+         "F02": 0.9667,
+         "F03": 0.8,
+         "F04": 0.8667,
+         "F05": 0.8,
+         "F06": 0.7,
+         "F07": 0.6667,
+         "F08": 0.5667,
+         "F09": 0.6333,
+         "F10": 0.6207,
+         "F11": 0.6,
+         "F12": 0.6,
+         "F13": 0.4,
+         "F14": 0.5667,
+         "F15": 0.4667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1306,
+        "share_of_trials_with_false_alarm": 0.0857,
+        "false_alarms_per_hour": 24.9686,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0891,
+        "share_of_trials_with_false_alarm": 0.0212,
+        "false_alarms_per_hour": 15.8728,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.28,
+        "recall_any_alert_in_trial": 0.28,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.4,
+         "F05": 0.2,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.8,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.2
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.6719,
+        "recall_any_alert_in_trial": 0.6719,
+        "per_type": {
+         "F01": 0.8276,
+         "F02": 0.9667,
+         "F03": 0.8,
+         "F04": 0.8667,
+         "F05": 0.8,
+         "F06": 0.7,
+         "F07": 0.6667,
+         "F08": 0.5667,
+         "F09": 0.6333,
+         "F10": 0.6207,
+         "F11": 0.6,
+         "F12": 0.6,
+         "F13": 0.4,
+         "F14": 0.5667,
+         "F15": 0.4667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1328,
+        "share_of_trials_with_false_alarm": 0.0878,
+        "false_alarms_per_hour": 25.3779,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0902,
+        "share_of_trials_with_false_alarm": 0.0212,
+        "false_alarms_per_hour": 16.0713,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.28,
+        "recall_any_alert_in_trial": 0.28,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.4,
+         "F05": 0.2,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.8,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.2
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.9582,
+    "pr_auc": 0.7605,
     "positive_share": 0.1236
    },
    "ae_16_8_4_mag": {
@@ -6347,13 +10159,14 @@
     "pr_auc": 0.6646,
     "positive_share": 0.1219
    },
-   "rule": {
+   "rule_tuned_with_falls": {
     "targets": {
      "1pct": {
       "threshold": 3.4315,
       "val_adl_window_far_achieved": 0.0099,
       "test_adl_window_far": 0.0117,
       "test_impact_window_recall": 0.6456,
+      "rule_impact_T1_g": 3.4315,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -6481,6 +10294,7 @@
       "val_adl_window_far_achieved": 0.05,
       "test_adl_window_far": 0.0513,
       "test_impact_window_recall": 0.9556,
+      "rule_impact_T1_g": 2.2685,
       "rule_stillness_std_T2_g": 0.2,
       "k2": {
        "test_falls": {
@@ -6606,6 +10420,536 @@
     },
     "roc_auc": 0.9827,
     "pr_auc": 0.9003,
+    "positive_share": 0.1219
+   },
+   "rule_adl_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 1.4934,
+      "val_adl_window_far_achieved": 0.0102,
+      "test_adl_window_far": 0.0025,
+      "test_impact_window_recall": 0.0211,
+      "rule_impact_T1_g": 1.4934,
+      "rule_stillness_std_T2_g": 0.0061,
+      "val_adl_share_impact_check_alone": 0.4017,
+      "val_adl_share_stillness_check_alone": 0.374,
+      "k2": {
+       "test_falls": {
+        "recall": 0.0289,
+        "recall_any_alert_in_trial": 0.0289,
+        "per_type": {
+         "F01": 0.0667,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0667,
+         "F05": 0.1,
+         "F06": 0.0333,
+         "F07": 0.0,
+         "F08": 0.0667,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0667,
+         "F14": 0.0,
+         "F15": 0.0333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0169,
+        "share_of_trials_with_false_alarm": 0.0169,
+        "false_alarms_per_hour": 3.2107,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0167,
+        "share_of_trials_with_false_alarm": 0.0167,
+        "false_alarms_per_hour": 2.9762,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0133,
+        "recall_any_alert_in_trial": 0.0133,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.2,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.0289,
+        "recall_any_alert_in_trial": 0.0289,
+        "per_type": {
+         "F01": 0.0667,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0667,
+         "F05": 0.1,
+         "F06": 0.0333,
+         "F07": 0.0,
+         "F08": 0.0667,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0667,
+         "F14": 0.0,
+         "F15": 0.0333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0169,
+        "share_of_trials_with_false_alarm": 0.0169,
+        "false_alarms_per_hour": 3.2107,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0167,
+        "share_of_trials_with_false_alarm": 0.0167,
+        "false_alarms_per_hour": 2.9762,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0133,
+        "recall_any_alert_in_trial": 0.0133,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.2,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 1.3937,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.0353,
+      "test_impact_window_recall": 0.23,
+      "rule_impact_T1_g": 1.3937,
+      "rule_stillness_std_T2_g": 0.0135,
+      "val_adl_share_impact_check_alone": 0.482,
+      "val_adl_share_stillness_check_alone": 0.4813,
+      "k2": {
+       "test_falls": {
+        "recall": 0.2689,
+        "recall_any_alert_in_trial": 0.2711,
+        "per_type": {
+         "F01": 0.4,
+         "F02": 0.1,
+         "F03": 0.1333,
+         "F04": 0.4333,
+         "F05": 0.4333,
+         "F06": 0.3,
+         "F07": 0.1,
+         "F08": 0.4667,
+         "F09": 0.1667,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0667,
+         "F13": 0.3333,
+         "F14": 0.3,
+         "F15": 0.2
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1962,
+        "share_of_trials_with_false_alarm": 0.1962,
+        "false_alarms_per_hour": 37.3242,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.186,
+        "share_of_trials_with_false_alarm": 0.186,
+        "false_alarms_per_hour": 33.1346,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2133,
+        "recall_any_alert_in_trial": 0.2133,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.4,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.0,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.4,
+         "F15": 0.2
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.2689,
+        "recall_any_alert_in_trial": 0.2711,
+        "per_type": {
+         "F01": 0.4,
+         "F02": 0.1,
+         "F03": 0.1333,
+         "F04": 0.4333,
+         "F05": 0.4333,
+         "F06": 0.3,
+         "F07": 0.1,
+         "F08": 0.4667,
+         "F09": 0.1667,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0667,
+         "F13": 0.3333,
+         "F14": 0.3,
+         "F15": 0.2
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1962,
+        "share_of_trials_with_false_alarm": 0.1962,
+        "false_alarms_per_hour": 37.3242,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.186,
+        "share_of_trials_with_false_alarm": 0.186,
+        "false_alarms_per_hour": 33.1346,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2133,
+        "recall_any_alert_in_trial": 0.2133,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.4,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.0,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.4,
+         "F15": 0.2
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.745,
+    "pr_auc": 0.3784,
+    "positive_share": 0.1219
+   },
+   "rule_impact_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 4.1973,
+      "val_adl_window_far_achieved": 0.0102,
+      "test_adl_window_far": 0.022,
+      "test_impact_window_recall": 0.3878,
+      "rule_impact_T1_g": 4.1973,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.3911,
+        "recall_any_alert_in_trial": 0.3911,
+        "per_type": {
+         "F01": 0.3667,
+         "F02": 0.8333,
+         "F03": 0.6333,
+         "F04": 0.6667,
+         "F05": 0.6667,
+         "F06": 0.3667,
+         "F07": 0.4,
+         "F08": 0.1333,
+         "F09": 0.4667,
+         "F10": 0.2667,
+         "F11": 0.2,
+         "F12": 0.1667,
+         "F13": 0.1,
+         "F14": 0.3,
+         "F15": 0.3
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0696,
+        "share_of_trials_with_false_alarm": 0.038,
+        "false_alarms_per_hour": 13.2441,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0312,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 5.5555,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.1467,
+        "recall_any_alert_in_trial": 0.1467,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.6,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.4,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.3911,
+        "recall_any_alert_in_trial": 0.3911,
+        "per_type": {
+         "F01": 0.3667,
+         "F02": 0.8333,
+         "F03": 0.6333,
+         "F04": 0.6667,
+         "F05": 0.6667,
+         "F06": 0.3667,
+         "F07": 0.4,
+         "F08": 0.1333,
+         "F09": 0.4667,
+         "F10": 0.2667,
+         "F11": 0.2,
+         "F12": 0.1667,
+         "F13": 0.1,
+         "F14": 0.3,
+         "F15": 0.3
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0717,
+        "share_of_trials_with_false_alarm": 0.038,
+        "false_alarms_per_hour": 13.6454,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0323,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 5.7539,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.1467,
+        "recall_any_alert_in_trial": 0.1467,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.6,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.4,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 3.4042,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.0574,
+      "test_impact_window_recall": 0.6856,
+      "rule_impact_T1_g": 3.4042,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.6911,
+        "recall_any_alert_in_trial": 0.6911,
+        "per_type": {
+         "F01": 0.7,
+         "F02": 1.0,
+         "F03": 0.8667,
+         "F04": 0.9667,
+         "F05": 0.9667,
+         "F06": 0.7,
+         "F07": 0.8,
+         "F08": 0.5333,
+         "F09": 0.7667,
+         "F10": 0.5333,
+         "F11": 0.5,
+         "F12": 0.6667,
+         "F13": 0.2,
+         "F14": 0.6333,
+         "F15": 0.5333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1814,
+        "share_of_trials_with_false_alarm": 0.1203,
+        "false_alarms_per_hour": 34.5149,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.1002,
+        "share_of_trials_with_false_alarm": 0.0256,
+        "false_alarms_per_hour": 17.8569,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.32,
+        "recall_any_alert_in_trial": 0.32,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.4,
+         "F05": 0.2,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 1.0,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.4,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.6911,
+        "recall_any_alert_in_trial": 0.6911,
+        "per_type": {
+         "F01": 0.7,
+         "F02": 1.0,
+         "F03": 0.8667,
+         "F04": 0.9667,
+         "F05": 0.9667,
+         "F06": 0.7,
+         "F07": 0.8,
+         "F08": 0.5333,
+         "F09": 0.7667,
+         "F10": 0.5333,
+         "F11": 0.5,
+         "F12": 0.6667,
+         "F13": 0.2,
+         "F14": 0.6333,
+         "F15": 0.5333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1878,
+        "share_of_trials_with_false_alarm": 0.1203,
+        "false_alarms_per_hour": 35.7189,
+        "n_trials": 474,
+        "hours": 2.4917
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.1002,
+        "share_of_trials_with_false_alarm": 0.0256,
+        "false_alarms_per_hour": 17.8569,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.32,
+        "recall_any_alert_in_trial": 0.32,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.4,
+         "F05": 0.2,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 1.0,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.4,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.9465,
+    "pr_auc": 0.6979,
     "positive_share": 0.1219
    },
    "ae_16_8_4_mag": {
@@ -7387,13 +11731,14 @@
     "pr_auc": 0.5633,
     "positive_share": 0.1236
    },
-   "rule": {
+   "rule_tuned_with_falls": {
     "targets": {
      "1pct": {
       "threshold": 3.3298,
       "val_adl_window_far_achieved": 0.01,
       "test_adl_window_far": 0.0187,
       "test_impact_window_recall": 0.7355,
+      "rule_impact_T1_g": 3.3298,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -7521,6 +11866,7 @@
       "val_adl_window_far_achieved": 0.05,
       "test_adl_window_far": 0.0626,
       "test_impact_window_recall": 0.9855,
+      "rule_impact_T1_g": 1.9121,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -7646,6 +11992,536 @@
     },
     "roc_auc": 0.9864,
     "pr_auc": 0.9023,
+    "positive_share": 0.1236
+   },
+   "rule_adl_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 1.5102,
+      "val_adl_window_far_achieved": 0.0102,
+      "test_adl_window_far": 0.0077,
+      "test_impact_window_recall": 0.0279,
+      "rule_impact_T1_g": 1.5102,
+      "rule_stillness_std_T2_g": 0.0065,
+      "val_adl_share_impact_check_alone": 0.3992,
+      "val_adl_share_stillness_check_alone": 0.4078,
+      "k2": {
+       "test_falls": {
+        "recall": 0.0312,
+        "recall_any_alert_in_trial": 0.0312,
+        "per_type": {
+         "F01": 0.1034,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0667,
+         "F05": 0.0667,
+         "F06": 0.0333,
+         "F07": 0.0333,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.069,
+         "F11": 0.0333,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0514,
+        "share_of_trials_with_false_alarm": 0.0514,
+        "false_alarms_per_hour": 9.8238,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0234,
+        "share_of_trials_with_false_alarm": 0.0234,
+        "false_alarms_per_hour": 4.1666,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0,
+        "recall_any_alert_in_trial": 0.0,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.0312,
+        "recall_any_alert_in_trial": 0.0312,
+        "per_type": {
+         "F01": 0.1034,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0667,
+         "F05": 0.0667,
+         "F06": 0.0333,
+         "F07": 0.0333,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.069,
+         "F11": 0.0333,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0514,
+        "share_of_trials_with_false_alarm": 0.0514,
+        "false_alarms_per_hour": 9.8238,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0234,
+        "share_of_trials_with_false_alarm": 0.0234,
+        "false_alarms_per_hour": 4.1666,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0,
+        "recall_any_alert_in_trial": 0.0,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 1.3397,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.0523,
+      "test_impact_window_recall": 0.2991,
+      "rule_impact_T1_g": 1.3397,
+      "rule_stillness_std_T2_g": 0.0144,
+      "val_adl_share_impact_check_alone": 0.5135,
+      "val_adl_share_stillness_check_alone": 0.4981,
+      "k2": {
+       "test_falls": {
+        "recall": 0.346,
+        "recall_any_alert_in_trial": 0.346,
+        "per_type": {
+         "F01": 0.4828,
+         "F02": 0.1333,
+         "F03": 0.3,
+         "F04": 0.4333,
+         "F05": 0.5667,
+         "F06": 0.1667,
+         "F07": 0.5,
+         "F08": 0.4,
+         "F09": 0.1,
+         "F10": 0.4483,
+         "F11": 0.4,
+         "F12": 0.2667,
+         "F13": 0.5,
+         "F14": 0.1333,
+         "F15": 0.3667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2955,
+        "share_of_trials_with_false_alarm": 0.2955,
+        "false_alarms_per_hour": 56.4866,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2283,
+        "share_of_trials_with_false_alarm": 0.2283,
+        "false_alarms_per_hour": 40.6742,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2533,
+        "recall_any_alert_in_trial": 0.2533,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.6,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.0,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.6,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.346,
+        "recall_any_alert_in_trial": 0.3482,
+        "per_type": {
+         "F01": 0.4828,
+         "F02": 0.1333,
+         "F03": 0.3,
+         "F04": 0.4333,
+         "F05": 0.5667,
+         "F06": 0.1667,
+         "F07": 0.5,
+         "F08": 0.4,
+         "F09": 0.1,
+         "F10": 0.4483,
+         "F11": 0.4,
+         "F12": 0.2667,
+         "F13": 0.5,
+         "F14": 0.1333,
+         "F15": 0.3667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2955,
+        "share_of_trials_with_false_alarm": 0.2955,
+        "false_alarms_per_hour": 56.4866,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2283,
+        "share_of_trials_with_false_alarm": 0.2283,
+        "false_alarms_per_hour": 40.6742,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2533,
+        "recall_any_alert_in_trial": 0.2533,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.6,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.0,
+         "F10": 0.4,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.6,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.7659,
+    "pr_auc": 0.376,
+    "positive_share": 0.1236
+   },
+   "rule_impact_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 4.1795,
+      "val_adl_window_far_achieved": 0.01,
+      "test_adl_window_far": 0.0419,
+      "test_impact_window_recall": 0.4565,
+      "rule_impact_T1_g": 4.1795,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.4598,
+        "recall_any_alert_in_trial": 0.4598,
+        "per_type": {
+         "F01": 0.4828,
+         "F02": 0.7,
+         "F03": 0.7,
+         "F04": 0.6,
+         "F05": 0.7,
+         "F06": 0.5667,
+         "F07": 0.3667,
+         "F08": 0.4333,
+         "F09": 0.4333,
+         "F10": 0.5172,
+         "F11": 0.2667,
+         "F12": 0.4,
+         "F13": 0.0333,
+         "F14": 0.3333,
+         "F15": 0.3667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1178,
+        "share_of_trials_with_false_alarm": 0.0557,
+        "false_alarms_per_hour": 22.5128,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0323,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 5.7539,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.1467,
+        "recall_any_alert_in_trial": 0.1467,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.6,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.4,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.4598,
+        "recall_any_alert_in_trial": 0.4598,
+        "per_type": {
+         "F01": 0.4828,
+         "F02": 0.7,
+         "F03": 0.7,
+         "F04": 0.6,
+         "F05": 0.7,
+         "F06": 0.5667,
+         "F07": 0.3667,
+         "F08": 0.4333,
+         "F09": 0.4333,
+         "F10": 0.5172,
+         "F11": 0.2667,
+         "F12": 0.4,
+         "F13": 0.0333,
+         "F14": 0.3333,
+         "F15": 0.3667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1199,
+        "share_of_trials_with_false_alarm": 0.0557,
+        "false_alarms_per_hour": 22.9221,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0345,
+        "share_of_trials_with_false_alarm": 0.0045,
+        "false_alarms_per_hour": 6.1507,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.1467,
+        "recall_any_alert_in_trial": 0.1467,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.6,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.4,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 3.2293,
+      "val_adl_window_far_achieved": 0.05,
+      "test_adl_window_far": 0.0963,
+      "test_impact_window_recall": 0.7768,
+      "rule_impact_T1_g": 3.2293,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.7857,
+        "recall_any_alert_in_trial": 0.7857,
+        "per_type": {
+         "F01": 0.7586,
+         "F02": 1.0,
+         "F03": 1.0,
+         "F04": 0.9667,
+         "F05": 1.0,
+         "F06": 0.8333,
+         "F07": 0.7333,
+         "F08": 0.8333,
+         "F09": 0.8333,
+         "F10": 0.931,
+         "F11": 0.6667,
+         "F12": 0.6667,
+         "F13": 0.2333,
+         "F14": 0.6667,
+         "F15": 0.6667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2891,
+        "share_of_trials_with_false_alarm": 0.1863,
+        "false_alarms_per_hour": 55.2587,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.1225,
+        "share_of_trials_with_false_alarm": 0.0312,
+        "false_alarms_per_hour": 21.8252,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.4267,
+        "recall_any_alert_in_trial": 0.4267,
+        "per_type": {
+         "F01": 0.4,
+         "F02": 1.0,
+         "F03": 1.0,
+         "F04": 0.6,
+         "F05": 0.6,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 1.0,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.8,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.7857,
+        "recall_any_alert_in_trial": 0.7857,
+        "per_type": {
+         "F01": 0.7586,
+         "F02": 1.0,
+         "F03": 1.0,
+         "F04": 0.9667,
+         "F05": 1.0,
+         "F06": 0.8333,
+         "F07": 0.7333,
+         "F08": 0.8333,
+         "F09": 0.8333,
+         "F10": 0.931,
+         "F11": 0.6667,
+         "F12": 0.6667,
+         "F13": 0.2333,
+         "F14": 0.6667,
+         "F15": 0.6667
+        },
+        "n_trials": 448
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2955,
+        "share_of_trials_with_false_alarm": 0.1863,
+        "false_alarms_per_hour": 56.4866,
+        "n_trials": 467,
+        "hours": 2.4431
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.1247,
+        "share_of_trials_with_false_alarm": 0.0312,
+        "false_alarms_per_hour": 22.222,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.4267,
+        "recall_any_alert_in_trial": 0.4267,
+        "per_type": {
+         "F01": 0.4,
+         "F02": 1.0,
+         "F03": 1.0,
+         "F04": 0.6,
+         "F05": 0.6,
+         "F06": 0.2,
+         "F07": 0.2,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 1.0,
+         "F12": 0.2,
+         "F13": 0.0,
+         "F14": 0.8,
+         "F15": 0.4
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.9408,
+    "pr_auc": 0.6646,
     "positive_share": 0.1236
    },
    "ae_16_8_4_mag": {
@@ -8427,13 +13303,14 @@
     "pr_auc": 0.3794,
     "positive_share": 0.1233
    },
-   "rule": {
+   "rule_tuned_with_falls": {
     "targets": {
      "1pct": {
       "threshold": 3.5093,
       "val_adl_window_far_achieved": 0.0102,
       "test_adl_window_far": 0.0127,
       "test_impact_window_recall": 0.505,
+      "rule_impact_T1_g": 3.5093,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -8561,6 +13438,7 @@
       "val_adl_window_far_achieved": 0.0502,
       "test_adl_window_far": 0.0631,
       "test_impact_window_recall": 0.9566,
+      "rule_impact_T1_g": 1.9226,
       "rule_stillness_std_T2_g": 0.15,
       "k2": {
        "test_falls": {
@@ -8686,6 +13564,536 @@
     },
     "roc_auc": 0.9728,
     "pr_auc": 0.8368,
+    "positive_share": 0.1233
+   },
+   "rule_adl_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 1.5695,
+      "val_adl_window_far_achieved": 0.0099,
+      "test_adl_window_far": 0.0072,
+      "test_impact_window_recall": 0.0412,
+      "rule_impact_T1_g": 1.5695,
+      "rule_stillness_std_T2_g": 0.007,
+      "val_adl_share_impact_check_alone": 0.3575,
+      "val_adl_share_stillness_check_alone": 0.3943,
+      "k2": {
+       "test_falls": {
+        "recall": 0.0511,
+        "recall_any_alert_in_trial": 0.0511,
+        "per_type": {
+         "F01": 0.1333,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.2333,
+         "F05": 0.1667,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0667,
+         "F09": 0.0,
+         "F10": 0.0667,
+         "F11": 0.0333,
+         "F12": 0.0,
+         "F13": 0.0667,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.049,
+        "share_of_trials_with_false_alarm": 0.049,
+        "false_alarms_per_hour": 9.3612,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0223,
+        "share_of_trials_with_false_alarm": 0.0223,
+        "false_alarms_per_hour": 3.9682,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0,
+        "recall_any_alert_in_trial": 0.0,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.0511,
+        "recall_any_alert_in_trial": 0.0511,
+        "per_type": {
+         "F01": 0.1333,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.2333,
+         "F05": 0.1667,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0667,
+         "F09": 0.0,
+         "F10": 0.0667,
+         "F11": 0.0333,
+         "F12": 0.0,
+         "F13": 0.0667,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.049,
+        "share_of_trials_with_false_alarm": 0.049,
+        "false_alarms_per_hour": 9.3612,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0223,
+        "share_of_trials_with_false_alarm": 0.0223,
+        "false_alarms_per_hour": 3.9682,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0,
+        "recall_any_alert_in_trial": 0.0,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.0,
+         "F03": 0.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 1.3811,
+      "val_adl_window_far_achieved": 0.05,
+      "test_adl_window_far": 0.0474,
+      "test_impact_window_recall": 0.3014,
+      "rule_impact_T1_g": 1.3811,
+      "rule_stillness_std_T2_g": 0.0165,
+      "val_adl_share_impact_check_alone": 0.4857,
+      "val_adl_share_stillness_check_alone": 0.4949,
+      "k2": {
+       "test_falls": {
+        "recall": 0.3556,
+        "recall_any_alert_in_trial": 0.3556,
+        "per_type": {
+         "F01": 0.6,
+         "F02": 0.1333,
+         "F03": 0.3333,
+         "F04": 0.6667,
+         "F05": 0.5,
+         "F06": 0.1,
+         "F07": 0.3667,
+         "F08": 0.5667,
+         "F09": 0.1667,
+         "F10": 0.4,
+         "F11": 0.3,
+         "F12": 0.3333,
+         "F13": 0.4667,
+         "F14": 0.2667,
+         "F15": 0.1333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2793,
+        "share_of_trials_with_false_alarm": 0.2793,
+        "false_alarms_per_hour": 53.3183,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2416,
+        "share_of_trials_with_false_alarm": 0.2416,
+        "false_alarms_per_hour": 43.0551,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.3467,
+        "recall_any_alert_in_trial": 0.3467,
+        "per_type": {
+         "F01": 0.2,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.4,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.2,
+         "F10": 0.8,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.4,
+         "F14": 0.8,
+         "F15": 0.6
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.3556,
+        "recall_any_alert_in_trial": 0.3556,
+        "per_type": {
+         "F01": 0.6,
+         "F02": 0.1333,
+         "F03": 0.3333,
+         "F04": 0.6667,
+         "F05": 0.5,
+         "F06": 0.1,
+         "F07": 0.3667,
+         "F08": 0.5667,
+         "F09": 0.1667,
+         "F10": 0.4,
+         "F11": 0.3,
+         "F12": 0.3333,
+         "F13": 0.4667,
+         "F14": 0.2667,
+         "F15": 0.1333
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.2814,
+        "share_of_trials_with_false_alarm": 0.2814,
+        "false_alarms_per_hour": 53.7253,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.2416,
+        "share_of_trials_with_false_alarm": 0.2416,
+        "false_alarms_per_hour": 43.0551,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.3467,
+        "recall_any_alert_in_trial": 0.3467,
+        "per_type": {
+         "F01": 0.2,
+         "F02": 0.2,
+         "F03": 0.0,
+         "F04": 0.4,
+         "F05": 0.4,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 1.0,
+         "F09": 0.2,
+         "F10": 0.8,
+         "F11": 0.2,
+         "F12": 0.0,
+         "F13": 0.4,
+         "F14": 0.8,
+         "F15": 0.6
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.7685,
+    "pr_auc": 0.3922,
+    "positive_share": 0.1233
+   },
+   "rule_impact_only": {
+    "targets": {
+     "1pct": {
+      "threshold": 5.0082,
+      "val_adl_window_far_achieved": 0.0102,
+      "test_adl_window_far": 0.0094,
+      "test_impact_window_recall": 0.1535,
+      "rule_impact_T1_g": 5.0082,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.1533,
+        "recall_any_alert_in_trial": 0.1533,
+        "per_type": {
+         "F01": 0.0333,
+         "F02": 0.5,
+         "F03": 0.2333,
+         "F04": 0.3,
+         "F05": 0.3,
+         "F06": 0.2,
+         "F07": 0.2333,
+         "F08": 0.0667,
+         "F09": 0.1,
+         "F10": 0.0333,
+         "F11": 0.1,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.1333,
+         "F15": 0.0667
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0426,
+        "share_of_trials_with_false_alarm": 0.0299,
+        "false_alarms_per_hour": 8.1402,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.02,
+        "share_of_trials_with_false_alarm": 0.0022,
+        "false_alarms_per_hour": 3.5714,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0267,
+        "recall_any_alert_in_trial": 0.0267,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.2,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.1533,
+        "recall_any_alert_in_trial": 0.1533,
+        "per_type": {
+         "F01": 0.0333,
+         "F02": 0.5,
+         "F03": 0.2333,
+         "F04": 0.3,
+         "F05": 0.3,
+         "F06": 0.2,
+         "F07": 0.2333,
+         "F08": 0.0667,
+         "F09": 0.1,
+         "F10": 0.0333,
+         "F11": 0.1,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.1333,
+         "F15": 0.0667
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.0426,
+        "share_of_trials_with_false_alarm": 0.0299,
+        "false_alarms_per_hour": 8.1402,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0212,
+        "share_of_trials_with_false_alarm": 0.0022,
+        "false_alarms_per_hour": 3.7698,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.0267,
+        "recall_any_alert_in_trial": 0.0267,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.2,
+         "F03": 0.2,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.0,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.0,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.0,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     },
+     "5pct": {
+      "threshold": 3.8269,
+      "val_adl_window_far_achieved": 0.0502,
+      "test_adl_window_far": 0.074,
+      "test_impact_window_recall": 0.4016,
+      "rule_impact_T1_g": 3.8269,
+      "rule_stillness_std_T2_g": null,
+      "k2": {
+       "test_falls": {
+        "recall": 0.4044,
+        "recall_any_alert_in_trial": 0.4044,
+        "per_type": {
+         "F01": 0.3,
+         "F02": 0.7333,
+         "F03": 0.4667,
+         "F04": 0.7667,
+         "F05": 0.7667,
+         "F06": 0.6333,
+         "F07": 0.4333,
+         "F08": 0.3667,
+         "F09": 0.3,
+         "F10": 0.2,
+         "F11": 0.3667,
+         "F12": 0.1667,
+         "F13": 0.0667,
+         "F14": 0.3333,
+         "F15": 0.1667
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1962,
+        "share_of_trials_with_false_alarm": 0.0981,
+        "false_alarms_per_hour": 37.4449,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0501,
+        "share_of_trials_with_false_alarm": 0.0111,
+        "false_alarms_per_hour": 8.9285,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2,
+        "recall_any_alert_in_trial": 0.2,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.2,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.8,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      },
+      "k1": {
+       "test_falls": {
+        "recall": 0.4044,
+        "recall_any_alert_in_trial": 0.4044,
+        "per_type": {
+         "F01": 0.3,
+         "F02": 0.7333,
+         "F03": 0.4667,
+         "F04": 0.7667,
+         "F05": 0.7667,
+         "F06": 0.6333,
+         "F07": 0.4333,
+         "F08": 0.3667,
+         "F09": 0.3,
+         "F10": 0.2,
+         "F11": 0.3667,
+         "F12": 0.1667,
+         "F13": 0.0667,
+         "F14": 0.3333,
+         "F15": 0.1667
+        },
+        "n_trials": 450
+       },
+       "test_adl": {
+        "false_alarms_per_trial": 0.1983,
+        "share_of_trials_with_false_alarm": 0.0981,
+        "false_alarms_per_hour": 37.8519,
+        "n_trials": 469,
+        "hours": 2.4569
+       },
+       "elderly_adl": {
+        "false_alarms_per_trial": 0.0535,
+        "share_of_trials_with_false_alarm": 0.0111,
+        "false_alarms_per_hour": 9.5237,
+        "n_trials": 898,
+        "hours": 5.0401
+       },
+       "se06_falls": {
+        "recall": 0.2,
+        "recall_any_alert_in_trial": 0.2,
+        "per_type": {
+         "F01": 0.0,
+         "F02": 0.8,
+         "F03": 1.0,
+         "F04": 0.0,
+         "F05": 0.0,
+         "F06": 0.2,
+         "F07": 0.0,
+         "F08": 0.0,
+         "F09": 0.0,
+         "F10": 0.0,
+         "F11": 0.8,
+         "F12": 0.0,
+         "F13": 0.0,
+         "F14": 0.2,
+         "F15": 0.0
+        },
+        "n_trials": 75
+       }
+      }
+     }
+    },
+    "roc_auc": 0.9034,
+    "pr_auc": 0.5069,
     "positive_share": 0.1233
    },
    "ae_16_8_4_mag": {
